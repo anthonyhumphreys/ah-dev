@@ -1,5 +1,5 @@
 import { Badge } from '@/components/ui/badge';
-import { mezairSite } from '@/lib/portfolio';
+import { mezairDesktop } from '@/lib/portfolio';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -67,7 +67,11 @@ const software: UsesGroup[] = [
   },
   {
     title: 'Agents & AI',
-    items: [{ name: 'Mezair', href: mezairSite }, { name: 'Codex (ChatGPT)' }, { name: 'Claude' }],
+    items: [
+      { name: mezairDesktop.title, href: mezairDesktop.href },
+      { name: 'Codex (ChatGPT)' },
+      { name: 'Claude' },
+    ],
   },
   {
     title: 'Tooling',

@@ -5,7 +5,7 @@ Anthony Humphreys is a senior developer building applied AI tools, mobile platfo
 ## Core Skills
 
 - Software delivery from discovery through implementation, release, and iteration.
-- Technical leadership: turning ambiguous goals into practical technical options.
+- Working with users and support teams to decide what to build and how to release it.
 - AWS architecture judgement, supported by AWS Certified Solutions Architect - Professional.
 - Applied AI systems for real workflows, including employability tooling and job matching.
 - Mobile platforms, especially React Native and Expo-based student-facing services.
@@ -24,14 +24,14 @@ Anthony Humphreys is a senior developer building applied AI tools, mobile platfo
 
 ## Independent Projects
 
-- Mezair (https://mezair.dev): independent open-source developer tooling. Mezair Registry provides an npm registry gateway and Node devcontainer base image for safer dependency installs.
+- Mezair (https://mezair.dev): independent open-source developer tooling led by Mezair Desktop, a workspace for running coding agents in local repositories and reviewing their changes. Mezair also includes Registry for npm dependency policy and Cloud for TypeScript app backends.
 - Lexio, GMprentice, and JobMatch AI: small software experiments and SaaS offerings.
 
 ## Technical Leadership
 
-Anthony helps teams define what to build, test assumptions, and choose an architecture. He plans delivery with the people who will run and improve the software after launch.
+Anthony explores different designs and tries prototypes with the people who would use them. He weighs how well each design solves the problem, how it performs, what it costs to build and run, and what the team can maintain.
 
-Architecture interests include serverless and cloud-native systems, event-driven design, identity and permissions, data flow, deployment, observability, reliability, failure modes, cost control, and operational support.
+When designing on AWS, he estimates costs at expected usage and checks what gets expensive as demand grows. Before a release, he checks permissions, rehearses recovery and agrees who will respond if something fails.
 
 ## Site Map
 

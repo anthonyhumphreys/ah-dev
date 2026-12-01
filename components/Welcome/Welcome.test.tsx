@@ -23,8 +23,10 @@ describe('Welcome evidence', () => {
       'experience',
       'writing',
       'work-luca',
+      'work-mezair-desktop',
       'work-mezair-registry',
       'work-anvil-registry',
+      'work-mezair-cloud',
     ]) {
       expect(document.getElementById(id)).toBeInTheDocument();
     }
@@ -39,6 +41,10 @@ describe('Welcome evidence', () => {
     expect(screen.getByRole('link', { name: 'Independent projects' })).toHaveAttribute(
       'href',
       '/projects'
+    );
+    expect(screen.getByRole('link', { name: 'Get started with Mezair Desktop' })).toHaveAttribute(
+      'href',
+      'https://mezair.dev/docs/desktop/quickstart'
     );
   });
 });

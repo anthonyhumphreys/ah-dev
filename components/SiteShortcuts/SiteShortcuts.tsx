@@ -16,7 +16,6 @@ import {
   LaptopIcon,
   MailIcon,
   RocketIcon,
-  ShieldCheckIcon,
   type LucideIcon,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -65,10 +64,11 @@ const actions: Action[] = [
     icon: BriefcaseBusinessIcon,
   },
   {
-    label: 'Open source: Mezair Registry',
-    description: 'See open-source work',
+    label: 'Mezair Desktop',
+    description: 'Explore the coding agent workspace and other Mezair projects',
     href: '/#open-source',
-    icon: ShieldCheckIcon,
+    icon: LaptopIcon,
+    keywords: ['open source', 'Registry', 'Cloud'],
   },
   {
     label: 'Technical leadership',

@@ -1,10 +1,10 @@
 import { Badge } from '@/components/ui/badge';
-import { builds, isExternal, mezairRegistry, spark } from '@/lib/portfolio';
+import { builds, isExternal, mezairCompanions, mezairDesktop, spark } from '@/lib/portfolio';
 import { ExternalLinkIcon } from 'lucide-react';
 
 const projectGroups = [
+  { title: 'Mezair', items: [mezairDesktop, ...mezairCompanions] },
   { title: 'Lexio builds and experiments', items: [...builds, spark] },
-  { title: 'Independent open-source work', items: [mezairRegistry] },
 ];
 
 export function ProjectGrid() {

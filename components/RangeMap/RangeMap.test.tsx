@@ -39,8 +39,8 @@ describe('RangeMap', () => {
     await user.click(disclosure);
     expect(disclosure).toHaveAttribute('aria-expanded', 'true');
     expect(
-      screen.getByRole('link', { name: 'Mezair Registry Independent project' })
-    ).toHaveAttribute('href', '#work-mezair-registry');
+      screen.getByRole('link', { name: 'Mezair Desktop Independent project' })
+    ).toHaveAttribute('href', '#work-mezair-desktop');
 
     await user.click(disclosure);
     expect(disclosure).toHaveAttribute('aria-expanded', 'false');

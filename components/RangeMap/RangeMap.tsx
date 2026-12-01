@@ -30,7 +30,7 @@ const nodeLayout: Record<string, Point & { label: LabelPlacement }> = {
   lexio: { x: 438, y: 334, label: below },
   gmprentice: { x: 430, y: 258, label: below },
   'jobmatch-ai': { x: 232, y: 256, label: below },
-  'mezair-registry': { x: 286, y: 308, label: below },
+  'mezair-desktop': { x: 286, y: 308, label: below },
 };
 
 function centroid(points: Point[]): Point {

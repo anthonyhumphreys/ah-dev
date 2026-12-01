@@ -1,11 +1,12 @@
 import {
   BrainIcon,
+  CloudIcon,
   Gamepad2Icon,
+  LaptopIcon,
   MapIcon,
   PackageIcon,
   RocketIcon,
   SatelliteIcon,
-  ShieldCheckIcon,
   SmartphoneIcon,
   SparklesIcon,
   UsersIcon,
@@ -184,39 +185,51 @@ export const spark: PortfolioItem = {
 
 export const mezairSite = 'https://mezair.dev';
 
-export const mezairRegistry: PortfolioItem & { repoHref: string } = {
+export const mezairDesktop = {
+  slug: 'mezair-desktop',
+  title: 'Mezair Desktop',
+  shortTitle: 'Mezair Desktop',
+  type: 'Coding agent workspace',
+  group: 'open-source',
+  icon: LaptopIcon,
+  href: `${mezairSite}/docs/desktop/quickstart`,
+  linkLabel: 'Desktop quickstart',
+  status: 'Open source',
+  domains: ['Developer tooling', 'Applied AI'],
+  copy: 'An open-source desktop app for running coding agents in your own repositories and reviewing the changes they make.',
+  note: 'I built it to keep work items, agent sessions, Git diffs, and test results together. It works with Codex, Claude Code, Cursor, and other coding agents.',
+} satisfies PortfolioItem;
+
+const mezairRegistry: PortfolioItem = {
   slug: 'mezair-registry',
   title: 'Mezair Registry',
-  shortTitle: 'Mezair',
-  type: 'Open source',
+  shortTitle: 'Registry',
+  type: 'Dependency policy',
   group: 'open-source',
   icon: PackageIcon,
   href: `${mezairSite}/docs/registry/quickstart`,
-  repoHref: 'https://github.com/anthonyhumphreys/mezair/tree/main/mezair-registry',
-  linkLabel: 'Docs',
+  linkLabel: 'Registry docs',
   status: 'Open source',
   domains: ['Developer tooling', 'Applied AI'],
-  copy: 'An open-source npm registry gateway and Node devcontainer base image for safer dependency installs, built from a spec with Codex doing the long-haul implementation work.',
-  note: 'Built from a spec with Codex goal mode, keeping deterministic policy in charge while optional AI review adds context.',
+  copy: 'An npm registry gateway and Node devcontainer image that help teams check packages and enforce install policy.',
+  note: 'Deterministic policy governs installs. Optional AI review gives reviewers more context about package risks.',
 };
 
-export const mezairRegistryFeatures = [
-  {
-    icon: ShieldCheckIcon,
-    title: 'Policy before package installs',
-    copy: 'A TypeScript npm registry gateway that evaluates package metadata, tarballs, provenance, low-adoption signals, lifecycle scripts, and overrides before install traffic reaches developers or CI.',
-  },
-  {
-    icon: PackageIcon,
-    title: 'Node Base safety harness',
-    copy: 'A companion Node devcontainer image for unknown repositories, with ignore-scripts safe mode, observed install mode, lifecycle reports, and explicit handling for install-time behaviour.',
-  },
-  {
-    icon: BrainIcon,
-    title: 'AI kept in its lane',
-    copy: 'Optional LLM review adds structured risk context, but deterministic policy stays the enforcement authority. Decorative security can stay outside where it belongs.',
-  },
-];
+const mezairCloud: PortfolioItem = {
+  slug: 'mezair-cloud',
+  title: 'Mezair Cloud',
+  shortTitle: 'Cloud',
+  type: 'Application framework',
+  group: 'open-source',
+  icon: CloudIcon,
+  href: `${mezairSite}/docs/cloud/overview`,
+  linkLabel: 'Cloud docs',
+  status: 'Open source',
+  domains: ['Cloud', 'Developer tooling'],
+  copy: 'A TypeScript framework for building app backends with data, API routes, and background jobs you can run locally.',
+  note: 'Build and test the app locally, then inspect the deployment plan before creating cloud resources.',
+};
 
-/** Everything on the range map: university work, builds, and Mezair Registry. */
-export const mappedWork: PortfolioItem[] = [...universityWork, ...builds, mezairRegistry];
+export const mezairCompanions = [mezairRegistry, mezairCloud];
+
+export const mappedWork: PortfolioItem[] = [...universityWork, mezairDesktop, ...builds];

@@ -5,8 +5,8 @@ import { Separator } from '@/components/ui/separator';
 import {
   builds,
   isExternal,
-  mezairRegistry,
-  mezairRegistryFeatures,
+  mezairCompanions,
+  mezairDesktop,
   mezairSite,
   universityWork,
   type PortfolioItem,
@@ -20,6 +20,7 @@ import {
   GaugeIcon,
   ShieldCheckIcon,
 } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { RangeMap } from '../RangeMap/RangeMap';
@@ -34,32 +35,24 @@ type PostPreview = {
 const practices = [
   {
     icon: CompassIcon,
-    title: 'Problem framing',
-    copy: 'Turning uncertain ideas into practical options, including what to test first and what to leave alone for now.',
+    title: 'Deciding what to build',
+    copy: 'I look at what people could do with the right software and prototype the hardest part of the idea first.',
   },
   {
     icon: ShieldCheckIcon,
     title: 'AWS architecture',
-    copy: 'Designing secure, cost-aware, maintainable cloud systems with reliability, migration, permissions, and operational support in view.',
+    copy: 'I estimate costs at expected usage and check what the team will need to monitor and support.',
   },
   {
     icon: GaugeIcon,
-    title: 'Delivery judgement',
-    copy: 'Keeping implementation, observability, release confidence, handover, and day-two ownership connected from the start, without losing the people who run it.',
+    title: 'Release and support',
+    copy: 'I agree with the team on how to check a release, how to roll back and who responds if something fails.',
   },
   {
     icon: BrainIcon,
-    title: 'Applied AI systems',
-    copy: 'Building AI features around usefulness, trust, evaluation, privacy, and cost instead of letting the demo write cheques the service cannot cash.',
+    title: 'Applied AI',
+    copy: 'I test AI features on examples from the task people are doing and check how they can spot and correct mistakes.',
   },
-];
-
-const principles = [
-  'Start with the shape of the problem before picking the stack.',
-  'Design for the people who will actually use and maintain the thing.',
-  'Use AI where it expands capability, not where it decorates a demo.',
-  'Keep systems understandable enough that future teams can safely change them.',
-  'Prefer evidence from users, data, and delivery over theatre. Theatre has excellent lighting and terrible uptime.',
 ];
 
 const container = 'mx-auto w-[calc(100%-2rem)] max-w-6xl md:w-[calc(100%-3rem)]';
@@ -183,7 +176,7 @@ export function Welcome({ posts = [] }: { posts?: PostPreview[] }) {
         <SectionIntro
           size="lg"
           title="Lancaster University work"
-          copy="Selected projects from my role in Lancaster University’s IT Partnering and Innovation team, spanning student services, applied AI, and research software."
+          copy="Selected projects from my role in Lancaster University’s Innovation team, spanning student services, applied AI, and research software."
         />
         <div className="mt-10 grid border-t border-l md:grid-cols-2 lg:grid-cols-3">
           {universityWork.map((item) => (
@@ -208,7 +201,58 @@ export function Welcome({ posts = [] }: { posts?: PostPreview[] }) {
         </div>
       </section>
 
-      <section className={cn(container, 'scroll-mt-16 border-t py-20')} id="products">
+      <section className="scroll-mt-16 border-y bg-muted/35" id="open-source">
+        <div className={cn(container, 'py-16 md:py-20')}>
+          <div
+            className="grid scroll-mt-20 items-center gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12"
+            id={`work-${mezairDesktop.slug}`}
+          >
+            <div>
+              <Badge variant="secondary" className="mb-5">
+                Independent open source
+              </Badge>
+              <SectionIntro title={mezairDesktop.title} copy={mezairDesktop.copy} />
+              <p className="mt-5 max-w-xl leading-7 text-muted-foreground">{mezairDesktop.note}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <a href={mezairDesktop.href} className={buttonVariants({ size: 'lg' })}>
+                  Get started with Mezair Desktop
+                  <ExternalLinkIcon data-icon="inline-end" aria-hidden="true" />
+                </a>
+                <a
+                  href={mezairSite}
+                  className="rounded-sm text-sm font-bold text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/60"
+                >
+                  Visit mezair.dev
+                </a>
+              </div>
+            </div>
+            <Image
+              src="/mezair-desktop.webp"
+              alt="Mezair Desktop showing a completed Codex run, changed files, and the option to review the changes"
+              width={2880}
+              height={1800}
+              sizes="(min-width: 1200px) 664px, (min-width: 1024px) 55vw, calc(100vw - 2rem)"
+              className="h-auto w-full rounded-xl border shadow-lg shadow-foreground/10"
+            />
+          </div>
+
+          <span id="work-anvil-registry" className="mt-12 block" aria-hidden="true" />
+          <ul
+            className="grid gap-6 border-t pt-6 sm:grid-cols-2 lg:gap-12"
+            aria-label="Other Mezair projects"
+          >
+            {mezairCompanions.map((item) => (
+              <li key={item.slug} id={`work-${item.slug}`}>
+                <h3 className="text-lg font-bold">{item.title}</h3>
+                <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">{item.copy}</p>
+                <EvidenceLink item={item} className="mt-3" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={cn(container, 'scroll-mt-16 py-20')} id="products">
         <SectionIntro
           title="Lexio builds and experiments"
           copy="I started Lexio to build small apps and test ideas for AI workflows and developer tools."
@@ -244,63 +288,6 @@ export function Welcome({ posts = [] }: { posts?: PostPreview[] }) {
         </Link>
       </section>
 
-      <section className="scroll-mt-16 border-y bg-muted/35" id="open-source">
-        <span id="work-anvil-registry" className="block" aria-hidden="true" />
-        <div
-          className={cn(
-            container,
-            'grid scroll-mt-20 gap-10 py-20 lg:grid-cols-[0.88fr_1.12fr] lg:items-start'
-          )}
-          id={`work-${mezairRegistry.slug}`}
-        >
-          <div>
-            <Badge variant="secondary" className="mb-5">
-              Independent open source
-            </Badge>
-            <SectionIntro title={mezairRegistry.title} copy={mezairRegistry.copy} />
-            <p className="mt-5 max-w-3xl text-base leading-7 text-muted-foreground">
-              Registry is part of{' '}
-              <a className="font-bold text-primary underline" href={mezairSite}>
-                Mezair
-              </a>
-              , my independent open-source project for developer tooling. The registry applies
-              policy between package managers and upstream registries and shows reviewers why a
-              dependency was allowed, blocked, quarantined, or overridden.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={mezairRegistry.href}
-                rel="noopener noreferrer"
-                className={buttonVariants({ size: 'lg' })}
-              >
-                Read the docs
-                <ExternalLinkIcon data-icon="inline-end" aria-hidden="true" />
-              </a>
-              <a
-                href={mezairRegistry.repoHref}
-                rel="noopener noreferrer"
-                className={cn(buttonVariants({ variant: 'outline', size: 'lg' }))}
-              >
-                View repository
-                <ExternalLinkIcon data-icon="inline-end" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          <ul className="flex flex-col gap-6 border-l-2 border-primary/40 pl-6">
-            {mezairRegistryFeatures.map(({ icon: Icon, title, copy }) => (
-              <li key={title}>
-                <h3 className="flex items-center gap-3 text-lg font-bold leading-tight">
-                  <Icon aria-hidden="true" className="size-5 text-primary" />
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <section className={cn(container, 'scroll-mt-16 py-20')} id="experience">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
@@ -309,23 +296,16 @@ export function Welcome({ posts = [] }: { posts?: PostPreview[] }) {
               title="How I work"
               copy="I plan for what happens after launch. The team should know how to deploy the service, diagnose a problem, and adapt it as their needs change."
             />
-            <p className="mt-5 max-w-3xl text-base leading-7 text-muted-foreground">
-              Strong technical work is rarely just code. It is judgement, collaboration, trade-offs,
-              communication, and enough taste to know when an abstraction has wandered into
-              self-importance.
-            </p>
             <p className="mt-6 max-w-3xl border-l-2 border-accent pl-4 text-sm leading-7 text-muted-foreground">
-              AWS Certified Solutions Architect - Professional gives me a structured way to reason
-              about reliability, security, cost, scalability, migration, and operational support.
+              AWS Certified Solutions Architect - Professional
             </p>
-            <ul className="mt-8 flex flex-col gap-3">
-              {principles.map((item) => (
-                <li className="flex gap-3 text-sm leading-6" key={item}>
-                  <span aria-hidden="true" className="mt-2.5 h-0.5 w-3 shrink-0 bg-accent" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            <Link
+              href="/technical-leadership"
+              className="mt-6 inline-flex items-center gap-1.5 rounded-sm text-sm font-bold text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/60"
+            >
+              More on technical leadership
+              <ArrowRightIcon aria-hidden="true" className="size-3.5" />
+            </Link>
           </div>
 
           <dl className="grid content-start border-t border-l sm:grid-cols-2" id="technical-work">
