@@ -13,7 +13,7 @@ Anthony Humphreys is a senior developer building applied AI tools, mobile platfo
 - Cloud delivery, service design, stakeholder collaboration, and maintainable engineering practices.
 - Delivery maturity across implementation, observability, handover, operations, and service ownership.
 
-## Selected Work
+## Lancaster University Work
 
 - iLancaster: student-facing mobile platform work including Expo migration, check-in flows, digital passes, safety tooling, performance, and support visibility.
 - LUCA: careers AI assistant for CV review, cover letter feedback, interview practice, job description analysis, and progress support.
@@ -21,12 +21,15 @@ Anthony Humphreys is a senior developer building applied AI tools, mobile platfo
 - Sustainable packaging tool: web tooling for eCommerce packaging decisions across cost, compliance, and environmental impact.
 - AuroraWatch UK refresh: public science platform modernisation for aurora data and alerts.
 - Prob_AI research hub: public research site using Next.js, Mantine UI, AWS, integrations, and admin workflows.
-- Anvil Registry: open-source npm registry gateway and Node devcontainer base image for safer dependency installs, deterministic policy, package analysis, audit trails, and reviewer context.
+
+## Independent Projects
+
+- Mezair (https://mezair.dev): independent open-source developer tooling. Mezair Registry provides an npm registry gateway and Node devcontainer base image for safer dependency installs.
 - Lexio, GMprentice, and JobMatch AI: small software experiments and SaaS offerings.
 
 ## Technical Leadership
 
-Anthony works on the messy bit between the idea and the running system: clarifying goals, identifying risky assumptions, shaping architecture, and keeping delivery plans connected to the teams who will operate and change the system afterwards.
+Anthony helps teams define what to build, test assumptions, and choose an architecture. He plans delivery with the people who will run and improve the software after launch.
 
 Architecture interests include serverless and cloud-native systems, event-driven design, identity and permissions, data flow, deployment, observability, reliability, failure modes, cost control, and operational support.
 
@@ -35,14 +38,15 @@ Architecture interests include serverless and cloud-native systems, event-driven
 - Home: /
 - Technical Leadership: /technical-leadership
 - Writing: /blog
-- Work: /#products
+- Independent projects: /projects
 - Open source: /#open-source
-- University platforms: /#platforms
+- Lancaster University work: /#platforms
 - About: /about
 - Contact: /contact
 
 ## Contact And Profiles
 
+- LinkedIn: https://www.linkedin.com/in/anthonyphumphreys
 - GitHub: https://github.com/anthonyhumphreys
 - Twitter: https://twitter.com/aphumphreys
 - Discord: https://discord.gg/PAaPFVKbaF

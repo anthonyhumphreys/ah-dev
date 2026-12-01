@@ -17,6 +17,7 @@ describe('RangeMap', () => {
     render(<RangeMap />);
     const research = screen.getByRole('button', { name: /^Research/ });
 
+    expect(screen.queryByRole('list', { name: /work on the range map/i })).not.toBeInTheDocument();
     await user.click(research);
     expect(research).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByText(/showing 4 of 10 projects in research/i)).toBeInTheDocument();
@@ -26,6 +27,23 @@ describe('RangeMap', () => {
 
     await user.click(research);
     expect(research).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.queryByRole('list', { name: /work on the range map/i })).not.toBeInTheDocument();
+  });
+
+  it('expands the project list and identifies independent work', async () => {
+    const user = userEvent.setup();
+    render(<RangeMap />);
+    const disclosure = screen.getByRole('button', { name: 'Show all 10 projects' });
+
+    expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+    await user.click(disclosure);
+    expect(disclosure).toHaveAttribute('aria-expanded', 'true');
+    expect(
+      screen.getByRole('link', { name: 'Mezair Registry Independent project' })
+    ).toHaveAttribute('href', '#work-mezair-registry');
+
+    await user.click(disclosure);
+    expect(disclosure).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('links project nodes to their evidence on the page', () => {

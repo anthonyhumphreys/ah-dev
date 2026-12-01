@@ -7,7 +7,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Anthony Humphreys: senior developer at Lancaster University, founder of Lexio, and AWS Certified Solutions Architect - Professional.',
+    'Anthony Humphreys is a senior developer at Lancaster University. His independent projects include Lexio and Mezair.',
 };
 
 const usefulWhen = [
@@ -31,8 +31,8 @@ export default function About() {
           Anthony Humphreys
         </h1>
         <p className="mt-6 max-w-3xl text-xl leading-8 text-muted-foreground">
-          Senior developer at Lancaster University, founder of Lexio, and useful when the brief is
-          still carrying several disguises.
+          I&apos;m a senior developer at Lancaster University. My independent projects include Lexio
+          and Mezair.
         </p>
       </div>
 

@@ -4,6 +4,10 @@ import { SocialButtons } from './SocialButtons';
 describe('Social Buttons component', () => {
   it('renders a list of buttons', () => {
     render(<SocialButtons />);
+    expect(screen.getByRole('link', { name: /^LinkedIn/ })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/anthonyphumphreys'
+    );
     expect(screen.getByRole('link', { name: /^Twitter/ })).toHaveAttribute(
       'href',
       'https://twitter.com/aphumphreys'

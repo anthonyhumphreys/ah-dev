@@ -1,5 +1,6 @@
 import { HeaderWithProjectsMenu } from '@/components/Header/Header';
 import { SiteShortcuts } from '@/components/SiteShortcuts/SiteShortcuts';
+import { SocialProviderLinks } from '@/components/SocialButtons/SocialButtons';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/sonner';
 import { Analytics } from '@vercel/analytics/react';
@@ -70,8 +71,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   minimumScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fcfefe' },
-    { media: '(prefers-color-scheme: dark)', color: '#030d10' },
+    { media: '(prefers-color-scheme: light)', color: '#fdfaf4' },
+    { media: '(prefers-color-scheme: dark)', color: '#061318' },
   ],
 };
 
@@ -82,12 +83,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     name: 'Anthony Humphreys',
     url: siteUrl,
     jobTitle: 'Senior developer',
-    sameAs: [
-      'https://github.com/anthonyhumphreys',
-      'https://twitter.com/aphumphreys',
-      'https://discord.gg/PAaPFVKbaF',
-      'https://www.twitch.tv/anthonyhumphreys',
-    ],
+    sameAs: Object.values(SocialProviderLinks),
     knowsAbout: [
       'Software delivery',
       'AI systems',

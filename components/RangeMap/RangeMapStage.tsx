@@ -1,15 +1,15 @@
 'use client';
 
 import { cn } from '@/lib/utils';
+import { ArrowRightIcon, ChevronDownIcon } from 'lucide-react';
 import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react';
 
 export type StageDomain = { name: string; slug: string; count: number };
 export type StageItem = {
   slug: string;
   title: string;
-  type: string;
   domains: string[];
-  domainNames: string;
+  context: string;
 };
 
 function isFocusVisible(element: Element) {
@@ -39,6 +39,7 @@ export function RangeMapStage({
   children: ReactNode;
 }) {
   const [pressed, setPressed] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
   const [node, setNode] = useState<string | null>(null);
   const [inView, setInView] = useState(false);
@@ -59,9 +60,10 @@ export function RangeMapStage({
   const active = preview ?? pressed;
   const activeDomain = domains.find((domain) => domain.slug === pressed);
   const visibleItems = pressed ? items.filter((item) => item.domains.includes(pressed)) : items;
+  const listExpanded = pressed !== null || showAll;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="@container flex flex-col gap-4">
       <div
         className="flex flex-wrap gap-2"
         role="group"
@@ -91,7 +93,7 @@ export function RangeMapStage({
               }}
               onBlur={() => setPreview(null)}
               className={cn(
-                'inline-flex h-8 items-center gap-2 rounded-full border px-3 text-xs font-bold transition-colors duration-200 ease-out outline-none focus-visible:ring-3 focus-visible:ring-ring/60',
+                'inline-flex min-h-11 items-center gap-2 rounded-full border px-3 text-xs font-bold transition-colors duration-200 ease-out outline-none focus-visible:ring-3 focus-visible:ring-ring/60 @min-[27rem]:min-h-8',
                 isPressed
                   ? 'border-primary bg-primary text-primary-foreground'
                   : 'bg-background/70 text-foreground hover:border-primary/60 hover:bg-muted'
@@ -119,7 +121,7 @@ export function RangeMapStage({
 
       <div
         ref={stageRef}
-        className="rm hidden sm:block"
+        className="rm hidden @min-[27rem]:block"
         data-active={active ?? undefined}
         data-node={node ?? undefined}
         onPointerOver={(event) => setNode(nodeSlug(event.target))}
@@ -131,21 +133,36 @@ export function RangeMapStage({
         {children}
       </div>
 
-      <ul className="flex flex-col border-t sm:hidden" aria-label="Work on the range map">
-        {visibleItems.map((item) => (
-          <li key={item.slug} className="border-b">
-            <a
-              href={`#work-${item.slug}`}
-              className="flex items-baseline justify-between gap-4 py-3 text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/60"
-            >
-              <span className="font-bold">{item.title}</span>
-              <span className="text-right font-mono text-[0.7rem] text-muted-foreground">
-                {item.domainNames}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div className="border-t @min-[27rem]:hidden">
+        {!pressed && (
+          <button
+            type="button"
+            aria-expanded={showAll}
+            aria-controls="range-map-projects"
+            onClick={() => setShowAll(!showAll)}
+            className="flex min-h-11 w-full items-center justify-between gap-2 rounded-sm text-sm font-bold text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring/60"
+          >
+            {showAll ? 'Hide project list' : `Show all ${total} projects`}
+            <ChevronDownIcon aria-hidden="true" className={cn('size-4', showAll && 'rotate-180')} />
+          </button>
+        )}
+        <ul id="range-map-projects" hidden={!listExpanded} aria-label="Work on the range map">
+          {visibleItems.map((item) => (
+            <li key={item.slug} className="border-b last:border-b-0">
+              <a
+                href={`#work-${item.slug}`}
+                className="flex min-h-11 items-center justify-between gap-3 rounded-sm py-2 text-sm text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/60"
+              >
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="font-bold">{item.title}</span>
+                  <span className="text-xs text-muted-foreground">{item.context}</span>
+                </span>
+                <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0 text-primary" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

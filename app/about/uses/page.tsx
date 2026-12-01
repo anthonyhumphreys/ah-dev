@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui/badge';
+import { mezairSite } from '@/lib/portfolio';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 type UsesItem = {
   name: string;
   detail?: string;
+  href?: string;
 };
 
 type UsesGroup = {
@@ -65,7 +67,7 @@ const software: UsesGroup[] = [
   },
   {
     title: 'Agents & AI',
-    items: [{ name: 'Anvil' }, { name: 'Codex (ChatGPT)' }, { name: 'Claude' }],
+    items: [{ name: 'Mezair', href: mezairSite }, { name: 'Codex (ChatGPT)' }, { name: 'Claude' }],
   },
   {
     title: 'Tooling',
@@ -157,9 +159,15 @@ export default function Uses() {
               <dt className="text-sm font-semibold text-muted-foreground">{title}</dt>
               <dd>
                 <ul className="flex flex-wrap gap-x-2 gap-y-1 text-foreground">
-                  {items.map(({ name }, index) => (
+                  {items.map(({ name, href }, index) => (
                     <li key={name}>
-                      {name}
+                      {href ? (
+                        <a className="font-medium text-primary underline" href={href}>
+                          {name}
+                        </a>
+                      ) : (
+                        name
+                      )}
                       {index < items.length - 1 ? (
                         <span aria-hidden="true" className="ml-2 text-muted-foreground">
                           /

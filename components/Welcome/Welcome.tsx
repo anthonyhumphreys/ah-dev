@@ -3,10 +3,11 @@ import { buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import {
-  anvilFeatures,
-  anvilRegistry,
   builds,
   isExternal,
+  mezairRegistry,
+  mezairRegistryFeatures,
+  mezairSite,
   universityWork,
   type PortfolioItem,
 } from '@/lib/portfolio';
@@ -135,45 +136,44 @@ export function Welcome({ posts = [] }: { posts?: PostPreview[] }) {
   return (
     <main
       id="main-content"
-      className="overflow-x-hidden bg-[radial-gradient(circle_at_12%_0,color-mix(in_oklab,var(--accent),transparent_82%),transparent_28rem),linear-gradient(180deg,color-mix(in_oklab,var(--muted),transparent_10%),transparent_38rem)]"
+      className="overflow-x-hidden bg-[radial-gradient(circle_at_86%_0,color-mix(in_oklab,var(--primary),transparent_86%),transparent_28rem),linear-gradient(180deg,color-mix(in_oklab,var(--muted),transparent_10%),transparent_38rem)]"
     >
       <section className="border-b">
         <div
           className={cn(
             container,
-            'grid gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center'
+            'grid gap-8 py-12 sm:gap-12 md:py-24 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center'
           )}
         >
           <div className="min-w-0">
             <Badge variant="secondary" className="mb-5">
-              Senior developer and founder
+              Senior developer at Lancaster University
             </Badge>
             <h1 className="max-w-3xl text-balance text-4xl font-black leading-[1.02] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-              Building useful software for messy real-world work
+              From idea to working software
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">
-              I work from unclear goal to running service: framing the problem, choosing the
-              architecture, building the thing, and keeping it understandable for the team that owns
-              it next.
+              I help teams decide what to build, shape the architecture, and ship software they can
+              run and improve. My work spans AI tools, mobile platforms, and research software.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link href="#platforms" className={buttonVariants({ size: 'lg' })}>
-                See the university platforms
+                Lancaster University work
                 <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
               </Link>
-              <Link href="#products" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
-                Browse builds and experiments
+              <Link
+                href="/projects"
+                className={cn(buttonVariants({ variant: 'outline', size: 'lg' }))}
+              >
+                Independent projects
               </Link>
             </div>
           </div>
 
           <div className="min-w-0 rounded-xl border bg-card/80 p-4 shadow-xl shadow-foreground/5 sm:p-5">
-            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h2 className="font-mono text-xs font-black uppercase tracking-widest text-accent">
-                Range map
-              </h2>
-              <p className="text-xs text-muted-foreground">Pick a domain, or jump to the work</p>
-            </div>
+            <h2 className="mb-4 font-mono text-xs font-black uppercase tracking-widest text-accent">
+              Range map
+            </h2>
             <RangeMap />
           </div>
         </div>
@@ -182,8 +182,8 @@ export function Welcome({ posts = [] }: { posts?: PostPreview[] }) {
       <section className={cn(container, 'scroll-mt-16 py-20')} id="platforms">
         <SectionIntro
           size="lg"
-          title="University platforms and research translation"
-          copy="A lot of the interesting work happens between disciplines: careers, mobile services, sustainability, physics, public science, research visibility, and AI that has to be useful after the demo."
+          title="Lancaster University work"
+          copy="Selected projects from my role in Lancaster University’s IT Partnering and Innovation team, spanning student services, applied AI, and research software."
         />
         <div className="mt-10 grid border-t border-l md:grid-cols-2 lg:grid-cols-3">
           {universityWork.map((item) => (
@@ -210,8 +210,8 @@ export function Welcome({ posts = [] }: { posts?: PostPreview[] }) {
 
       <section className={cn(container, 'scroll-mt-16 border-t py-20')} id="products">
         <SectionIntro
-          title="Builds and experiments"
-          copy="Lexio is where I ship focused software: small apps, AI workflows, developer tools, and prototypes that prove or disprove an idea in the open."
+          title="Lexio builds and experiments"
+          copy="I started Lexio to build small apps and test ideas for AI workflows and developer tools."
         />
         <div className="mt-10 flex flex-col border-t">
           {builds.map((item) => (
@@ -239,32 +239,37 @@ export function Welcome({ posts = [] }: { posts?: PostPreview[] }) {
           href="/projects"
           className="mt-6 inline-flex items-center gap-1.5 rounded-sm text-sm font-bold text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/60"
         >
-          All builds, including what&apos;s next
+          More projects
           <ArrowRightIcon aria-hidden="true" className="size-3.5" />
         </Link>
       </section>
 
       <section className="scroll-mt-16 border-y bg-muted/35" id="open-source">
+        <span id="work-anvil-registry" className="block" aria-hidden="true" />
         <div
           className={cn(
             container,
             'grid scroll-mt-20 gap-10 py-20 lg:grid-cols-[0.88fr_1.12fr] lg:items-start'
           )}
-          id={`work-${anvilRegistry.slug}`}
+          id={`work-${mezairRegistry.slug}`}
         >
           <div>
             <Badge variant="secondary" className="mb-5">
-              Open source
+              Independent open source
             </Badge>
-            <SectionIntro title={anvilRegistry.title} copy={anvilRegistry.copy} />
+            <SectionIntro title={mezairRegistry.title} copy={mezairRegistry.copy} />
             <p className="mt-5 max-w-3xl text-base leading-7 text-muted-foreground">
-              Anvil sits between package managers and upstream registries, applies deterministic
-              policy, queues analysis, and gives reviewers enough evidence to understand why a
+              Registry is part of{' '}
+              <a className="font-bold text-primary underline" href={mezairSite}>
+                Mezair
+              </a>
+              , my independent open-source project for developer tooling. The registry applies
+              policy between package managers and upstream registries and shows reviewers why a
               dependency was allowed, blocked, quarantined, or overridden.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
-                href={anvilRegistry.href}
+                href={mezairRegistry.href}
                 rel="noopener noreferrer"
                 className={buttonVariants({ size: 'lg' })}
               >
@@ -272,9 +277,9 @@ export function Welcome({ posts = [] }: { posts?: PostPreview[] }) {
                 <ExternalLinkIcon data-icon="inline-end" aria-hidden="true" />
               </a>
               <a
-                href={anvilRegistry.repoHref}
+                href={mezairRegistry.repoHref}
                 rel="noopener noreferrer"
-                className={buttonVariants({ variant: 'outline', size: 'lg' })}
+                className={cn(buttonVariants({ variant: 'outline', size: 'lg' }))}
               >
                 View repository
                 <ExternalLinkIcon data-icon="inline-end" aria-hidden="true" />
@@ -283,7 +288,7 @@ export function Welcome({ posts = [] }: { posts?: PostPreview[] }) {
           </div>
 
           <ul className="flex flex-col gap-6 border-l-2 border-primary/40 pl-6">
-            {anvilFeatures.map(({ icon: Icon, title, copy }) => (
+            {mezairRegistryFeatures.map(({ icon: Icon, title, copy }) => (
               <li key={title}>
                 <h3 className="flex items-center gap-3 text-lg font-bold leading-tight">
                   <Icon aria-hidden="true" className="size-5 text-primary" />
@@ -302,7 +307,7 @@ export function Welcome({ posts = [] }: { posts?: PostPreview[] }) {
             <SectionIntro
               size="sm"
               title="How I work"
-              copy="I like the bit where vague goals have to become usable systems, sensible architecture, and delivery plans that a real team can survive without forming a support group."
+              copy="I plan for what happens after launch. The team should know how to deploy the service, diagnose a problem, and adapt it as their needs change."
             />
             <p className="mt-5 max-w-3xl text-base leading-7 text-muted-foreground">
               Strong technical work is rarely just code. It is judgement, collaboration, trade-offs,
@@ -372,7 +377,7 @@ export function Welcome({ posts = [] }: { posts?: PostPreview[] }) {
           This site is a working notebook for software, platforms, ideas, and the occasional
           technical opinion with its sleeves rolled up.
         </p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
           <Link href="/blog" className={buttonVariants()}>
             Read the writing
             <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />

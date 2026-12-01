@@ -6,12 +6,10 @@ describe('Welcome component', () => {
     render(<Welcome />);
     expect(
       screen.getByRole('heading', {
-        name: /building useful software for messy real-world work/i,
+        name: /from idea to working software/i,
       })
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/keeping it understandable for the team that owns it next/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/ship software they can run and improve/i)).toBeInTheDocument();
   });
 });
 
@@ -25,6 +23,7 @@ describe('Welcome evidence', () => {
       'experience',
       'writing',
       'work-luca',
+      'work-mezair-registry',
       'work-anvil-registry',
     ]) {
       expect(document.getElementById(id)).toBeInTheDocument();
@@ -32,6 +31,14 @@ describe('Welcome evidence', () => {
     expect(screen.getByRole('link', { name: /LUCA: LinkedIn write-up/ })).toHaveAttribute(
       'rel',
       'noopener noreferrer'
+    );
+    expect(screen.getByRole('link', { name: 'Lancaster University work' })).toHaveAttribute(
+      'href',
+      '#platforms'
+    );
+    expect(screen.getByRole('link', { name: 'Independent projects' })).toHaveAttribute(
+      'href',
+      '/projects'
     );
   });
 });

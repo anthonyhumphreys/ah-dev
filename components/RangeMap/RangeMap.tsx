@@ -30,7 +30,7 @@ const nodeLayout: Record<string, Point & { label: LabelPlacement }> = {
   lexio: { x: 438, y: 334, label: below },
   gmprentice: { x: 430, y: 258, label: below },
   'jobmatch-ai': { x: 232, y: 256, label: below },
-  'anvil-registry': { x: 286, y: 308, label: below },
+  'mezair-registry': { x: 286, y: 308, label: below },
 };
 
 function centroid(points: Point[]): Point {
@@ -45,6 +45,10 @@ function placeNode(item: PortfolioItem) {
       label: below,
     }
   );
+}
+
+function projectContext(item: PortfolioItem) {
+  return item.group === 'university' ? 'Lancaster University' : 'Independent project';
 }
 
 /** A gentle, deterministic curve: bow each edge a little to one side of the straight line. */
@@ -127,9 +131,8 @@ export function RangeMap() {
   const stageItems: StageItem[] = mappedWork.map((item) => ({
     slug: item.slug,
     title: item.title,
-    type: item.type,
     domains: item.domains.map(domainSlug),
-    domainNames: item.domains.join(' · '),
+    context: projectContext(item),
   }));
 
   return (
@@ -191,12 +194,23 @@ export function RangeMap() {
                   className="rm-node"
                   data-p={item.slug}
                   data-d={item.domains.map(domainSlug).join(' ')}
-                  aria-label={`${item.title}: ${item.type}, ${item.domains.join(' and ')}`}
+                  aria-label={`${item.title}: ${item.type}, ${projectContext(item)}, ${item.domains.join(' and ')}`}
                 >
                   <g className="rm-drift" style={{ '--i': index } as CSSProperties}>
                     <circle cx={node.x} cy={node.y} r={16} fill="transparent" />
                     <circle className="rm-ring" cx={node.x} cy={node.y} r={10} />
-                    <circle className="rm-dot" cx={node.x} cy={node.y} r={5.5} />
+                    {item.group === 'university' ? (
+                      <circle className="rm-dot" cx={node.x} cy={node.y} r={5.5} />
+                    ) : (
+                      <rect
+                        className="rm-dot"
+                        x={node.x - 4.5}
+                        y={node.y - 4.5}
+                        width={9}
+                        height={9}
+                        transform={`rotate(45 ${node.x} ${node.y})`}
+                      />
+                    )}
                     <text
                       className="rm-text rm-label"
                       x={node.x + node.label.dx}
@@ -211,6 +225,19 @@ export function RangeMap() {
             })}
           </g>
         </svg>
+        <div
+          className="flex flex-wrap gap-x-5 gap-y-2 border-t pt-3 text-xs text-muted-foreground"
+          aria-hidden="true"
+        >
+          <span className="inline-flex items-center gap-2">
+            <span className="size-2.5 rounded-full border border-foreground" />
+            Lancaster University
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="size-2.5 rotate-45 border border-foreground" />
+            Independent projects
+          </span>
+        </div>
       </RangeMapStage>
     </>
   );

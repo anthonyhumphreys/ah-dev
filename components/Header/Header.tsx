@@ -17,8 +17,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const navItems = [
-  { label: 'Work', href: '/#products' },
-  { label: 'Open Source', href: '/#open-source' },
+  { label: 'Lancaster University', href: '/#platforms' },
+  { label: 'Independent Projects', href: '/projects' },
   { label: 'Technical Leadership', href: '/technical-leadership' },
   { label: 'Writing', href: '/blog' },
   { label: 'About', href: '/about' },
@@ -47,7 +47,7 @@ export function HeaderWithProjectsMenu() {
           Anthony Humphreys
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
           {navItems.map((item) => {
             const active = isActive(pathname, item.href);
 
@@ -75,7 +75,7 @@ export function HeaderWithProjectsMenu() {
             variant="outline"
             size="icon"
             aria-label="Open command palette"
-            className="hidden md:inline-flex"
+            className="hidden lg:inline-flex"
             onClick={openCommandPalette}
           >
             <CommandIcon aria-hidden="true" />
@@ -83,7 +83,7 @@ export function HeaderWithProjectsMenu() {
           <ThemeToggle />
           <Sheet>
             <SheetTrigger
-              render={<Button type="button" variant="outline" size="icon" className="md:hidden" />}
+              render={<Button type="button" variant="outline" size="icon" className="lg:hidden" />}
             >
               <MenuIcon aria-hidden="true" />
               <span className="sr-only">Open navigation</span>

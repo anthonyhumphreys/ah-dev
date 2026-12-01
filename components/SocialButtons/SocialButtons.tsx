@@ -1,15 +1,23 @@
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { Code2Icon, MessageCircleIcon, RadioIcon, SendIcon } from 'lucide-react';
+import {
+  BriefcaseBusinessIcon,
+  Code2Icon,
+  MessageCircleIcon,
+  RadioIcon,
+  SendIcon,
+} from 'lucide-react';
 
 export const SocialProviderLinks = {
-  Twitter: 'https://twitter.com/aphumphreys',
+  LinkedIn: 'https://www.linkedin.com/in/anthonyphumphreys',
   GitHub: 'https://github.com/anthonyhumphreys',
+  Twitter: 'https://twitter.com/aphumphreys',
   Discord: 'https://discord.gg/PAaPFVKbaF',
   Twitch: 'https://www.twitch.tv/anthonyhumphreys',
 };
 
 const socialIcons = {
+  LinkedIn: BriefcaseBusinessIcon,
   Twitter: SendIcon,
   GitHub: Code2Icon,
   Discord: MessageCircleIcon,
@@ -35,7 +43,7 @@ export function SocialButton({ channel }: { channel: keyof typeof SocialProvider
 
 export function SocialButtons() {
   return (
-    <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+    <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:justify-center">
       {Object.keys(SocialProviderLinks).map((channel) => (
         <SocialButton key={channel} channel={channel as keyof typeof SocialProviderLinks} />
       ))}

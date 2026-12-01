@@ -1,14 +1,14 @@
 ---
-title: 'Building Anvil'
-summary: 'How Anvil grew from a custom agentic coding harness into an agentic development environment, then into Registry and Cloud.'
+title: 'Building Mezair'
+summary: 'How Mezair grew from a custom agentic coding harness into an agentic development environment, then into Registry and Cloud.'
 order: 50
 ---
 
-# Building Anvil
+# Building Mezair
 
-Anvil did not start as a 'stack'. It still isn't, really, it is three independent projects that have a bunch in common and compliment each other quite nicely, so I decided to bundle them in a monorepo. This also makes it easier to keep the shared pieces in sync, and to make sure the projects are actually useful together.
+[Mezair](https://mezair.dev) did not start as a 'stack'. It still isn't, really, it is three independent projects that have a bunch in common and compliment each other quite nicely, so I decided to bundle them in a monorepo. This also makes it easier to keep the shared pieces in sync, and to make sure the projects are actually useful together.
 
-The Anvil app started as a custom agentic coding harness inspired by T3Code: a practical way to run agents 
+Mezair Desktop started as a custom agentic coding harness inspired by T3Code: a practical way to run agents
 inside real projects without pretending a chat window was the whole development environment. I wanted something that
 could understand a repository, stay attached to a work item, preserve context across a delivery
 loop, and help me move from intent to implementation without scattering the important details
@@ -35,7 +35,7 @@ has to manually reconstruct context every time, the tool is not carrying enough 
 
 The name I keep coming back to is an ADE: an agentic development environment.
 
-That sounds a bit grand, so the useful definition is simpler: Anvil is becoming the place where the
+That sounds a bit grand, so the useful definition is simpler: Mezair is becoming the place where the
 work item, repository, agent session, and development context sit together.
 
 The original harness was about running agents. The ADE shape is about supporting the whole path from
@@ -62,14 +62,14 @@ fragmented.
 
 ## Repository awareness is the grounding layer
 
-The most important Anvil idea is still repo awareness.
+The most important Mezair idea is still repo awareness.
 
 Agentic coding gets much better when the agent can read the project before making claims about it.
 That sounds obvious, but a lot of AI tooling still behaves as if a confident answer is roughly
 equivalent to an inspected codebase. It is not. Confidence without repo context is just a well-lit
 guess.
 
-Anvil treats the repository as the grounding layer. The agent should know the file tree, current
+Mezair treats the repository as the grounding layer. The agent should know the file tree, current
 diff, conventions, scripts, tests, docs, and local project rules. It should understand whether a
 change belongs in an existing module or whether the new abstraction it is about to invent is solving
 a real problem.
@@ -79,7 +79,7 @@ usually compressed versions of reality. The repo contains the real constraints: 
 the wrapper nobody wants to touch, the half-finished test helper, the auth boundary that has to
 remain a real boundary.
 
-Anvil works best when the work item and repository context are held together. The ticket says what
+Mezair works best when the work item and repository context are held together. The ticket says what
 the change is for. The repo says how it can actually fit.
 
 ## The workspace idea
@@ -90,18 +90,18 @@ That is intentional. VS Code got something very right: a workspace is not just a
 local operating context for a piece of work. Files, settings, extensions, terminals, tasks, source
 control, and developer habits all gather around that boundary.
 
-Anvil uses a similar idea, but aims it at development context rather than only editing context. A
+Mezair uses a similar idea, but aims it at development context rather than only editing context. A
 workspace can hold the repo, linked work items, agent sessions, notes, checks, and eventually more
 of the surrounding SDLC state.
 
 That matters because software teams rarely work on "a repo" in the abstract. They work on a
 workspace shaped by the current project, product area, branch, issue, environment, and release
-target. If Anvil can preserve that shape, agents can do more than answer prompts. They can work
+target. If Mezair can preserve that shape, agents can do more than answer prompts. They can work
 inside the same frame as the people around them.
 
-## Then came Anvil Registry
+## Then came Mezair Registry
 
-Anvil Registry came from a different but related concern: supply-chain security.
+Mezair Registry came from a different but related concern: supply-chain security.
 
 `npm install` is a lot of trust hidden behind a short command. It can run lifecycle scripts. It can
 pull hundreds of packages into a project before anyone has looked at what changed. It can turn a
@@ -109,12 +109,12 @@ typo, a compromised maintainer account, a package-confusion mistake, or a suspic
 into executable code on a developer machine or CI runner.
 
 That problem exists with or without agents. Most teams already rely on a huge amount of third-party
-code, and the install path is one of the places where trust becomes execution very quickly. Anvil
+code, and the install path is one of the places where trust becomes execution very quickly. Mezair
 Registry started as a set of countermeasures for that problem: put a deliberate control point in
 front of dependency installs, make package decisions inspectable, and avoid treating upstream
 registry traffic as harmless just because it is normal.
 
-Anvil Registry puts a controlled gateway between package managers and upstream registries. The
+Mezair Registry puts a controlled gateway between package managers and upstream registries. The
 gateway speaks the npm registry shape that existing tools already understand, then applies policy
 before tarballs are handed over. In practical terms, it is trying to solve a few connected problems:
 
@@ -140,7 +140,7 @@ That makes Registry useful on its own, even if there is no agent anywhere near t
 developers and teams a more inspectable install path, a place to encode policy, and a way to review
 exceptions without pretending every dependency decision can live in someone's head.
 
-That project pushed Anvil beyond "how do agents edit code?" into "what infrastructure does agentic
+That project pushed Mezair beyond "how do agents edit code?" into "what infrastructure does agentic
 development need around it?"
 
 The agentic angle is a bonus, but it is a real one. Agents can move quickly through unfamiliar
@@ -151,15 +151,15 @@ noticed" is not a security boundary.
 It was also the first time I built a substantial project using Codex `/goal`. That became its
 own post because the process mattered: write the spec first, let Codex work against a concrete
 target, keep running checks, and keep the human decision-making where it belongs. I wrote more about
-that build in [Building Anvil Registry With Codex](/blog/posts/building-anvil-registry-with-codex).
+that build in [Building Mezair Registry With Codex](/blog/posts/building-mezair-registry-with-codex).
 
-Registry is part of the same larger bet as Anvil Desktop: better delivery requires better context.
+Registry is part of the same larger bet as Mezair Desktop: better delivery requires better context.
 Sometimes that context is a work item and a diff. Sometimes it is package identity, provenance,
 tarball contents, and install policy.
 
-## Now Anvil Cloud
+## Now Mezair Cloud
 
-Anvil Cloud is the piece I was slowest to describe properly, because it sounds like a hosted-agent
+Mezair Cloud is the piece I was slowest to describe properly, because it sounds like a hosted-agent
 story if you say it too quickly.
 
 It is not that.
@@ -178,15 +178,15 @@ deploy without wandering through a cloud console.
 
 I found SST to be amazing, but agents constantly trip over nuance as soon as you get to any sort of level of
 complexity. Lakebed is a very interesting approach, and I really love the pitch of 'a shitty cloud for shitty apps'.
-But I wanted something that *could* be used for production apps, not just a playground. I wanted a shape that could be used 
+But I wanted something that *could* be used for production apps, not just a playground. I wanted a shape that could be used
 for real work, but still small enough to be inspectable, testable, and reviewable before it becomes real infrastructure.
 
-Anvil Cloud is my version of that problem space, built around the Cell contract rather than
+Mezair Cloud is my version of that problem space, built around the Cell contract rather than
 raw infrastructure.
 
-An Anvil Cell is a small TypeScript app unit. It can contain server handlers, client UI, schema,
+A Mezair Cell is a small TypeScript app unit. It can contain server handlers, client UI, schema,
 endpoints, jobs, workflows, services, mounted agents, and declared capabilities. The important bit is
-the boundary: Cell code should use Anvil runtime primitives like `ctx.db`, `ctx.files`, `ctx.env`,
+the boundary: Cell code should use Mezair runtime primitives like `ctx.db`, `ctx.files`, `ctx.env`,
 `ctx.log`, jobs, and workflows. It should not import AWS SDKs, SST, CDK, Terraform, Pulumi, or raw
 provider resources just to build a small app.
 
@@ -218,13 +218,13 @@ Or your SST app is failing because the agent generated a resource that is not ac
 
 The direction is clear enough now.
 
-Anvil started as an agentic coding harness because that was the immediate problem. It is becoming an
+Mezair started as an agentic coding harness because that was the immediate problem. It is becoming an
 ADE because the real problem is broader: development with agents needs clear boundaries around the
 work, the code, the dependencies, and the runtime.
 
-Anvil Registry added a boundary around dependency ingress.
+Mezair Registry added a boundary around dependency ingress.
 
-Anvil Cloud adds a boundary around the apps agents and developers build: the Cell contract, the
+Mezair Cloud adds a boundary around the apps agents and developers build: the Cell contract, the
 runtime, the manifest, the checks, the inspection surface, and the adapter path to real providers.
 
 Together, they point at a more complete environment for building software with agents involved, but

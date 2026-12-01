@@ -1,6 +1,8 @@
+import { SocialProviderLinks } from '@/components/SocialButtons/SocialButtons';
 import { Badge } from '@/components/ui/badge';
 import {
   ArrowUpRightIcon,
+  BriefcaseBusinessIcon,
   Code2Icon,
   MessageCircleIcon,
   RadioIcon,
@@ -11,8 +13,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description:
-    'How to contact Anthony Humphreys: GitHub, Twitter, Discord, or Twitch, depending on the conversation.',
+  description: 'Connect with Anthony Humphreys on LinkedIn, GitHub, Twitter, Discord, or Twitch.',
 };
 
 type SocialLink = {
@@ -26,9 +27,17 @@ type SocialLink = {
 
 const socialLinks: SocialLink[] = [
   {
+    name: 'LinkedIn',
+    handle: 'Anthony Humphreys',
+    href: SocialProviderLinks.LinkedIn,
+    description: 'Get in touch about roles, projects, and collaborations.',
+    note: 'Send a connection request or a message.',
+    icon: BriefcaseBusinessIcon,
+  },
+  {
     name: 'GitHub',
     handle: '@anthonyhumphreys',
-    href: 'https://github.com/anthonyhumphreys',
+    href: SocialProviderLinks.GitHub,
     description: 'Repos, open-source work, experiments, and the receipts that the thing exists.',
     note: 'Best for code-shaped collaboration, technical context, and public project threads.',
     icon: Code2Icon,
@@ -36,7 +45,7 @@ const socialLinks: SocialLink[] = [
   {
     name: 'Twitter',
     handle: '@aphumphreys',
-    href: 'https://twitter.com/aphumphreys',
+    href: SocialProviderLinks.Twitter,
     description: 'Short notes, build chatter, and low-ceremony replies.',
     note: 'Useful for quick questions, shared links, and pointing at something interesting.',
     icon: SendIcon,
@@ -44,7 +53,7 @@ const socialLinks: SocialLink[] = [
   {
     name: 'Discord',
     handle: 'Community invite',
-    href: 'https://discord.gg/PAaPFVKbaF',
+    href: SocialProviderLinks.Discord,
     description: 'More conversational space for project talk and community-shaped work.',
     note: 'Good when the conversation needs a bit more back-and-forth than a public post.',
     icon: MessageCircleIcon,
@@ -52,7 +61,7 @@ const socialLinks: SocialLink[] = [
   {
     name: 'Twitch',
     handle: 'anthonyhumphreys',
-    href: 'https://www.twitch.tv/anthonyhumphreys',
+    href: SocialProviderLinks.Twitch,
     description: 'Occasional live builds, technical wandering, and working in public.',
     note: 'For watching the sausage get made, including the parts polite portfolios edit out.',
     icon: RadioIcon,

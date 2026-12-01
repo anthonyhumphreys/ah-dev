@@ -182,15 +182,17 @@ export const spark: PortfolioItem = {
   note: 'Making dependencies, assumptions, and trade-offs visible before the build gets ideas above its station.',
 };
 
-export const anvilRegistry: PortfolioItem & { repoHref: string } = {
-  slug: 'anvil-registry',
-  title: 'Anvil Registry',
-  shortTitle: 'Anvil',
+export const mezairSite = 'https://mezair.dev';
+
+export const mezairRegistry: PortfolioItem & { repoHref: string } = {
+  slug: 'mezair-registry',
+  title: 'Mezair Registry',
+  shortTitle: 'Mezair',
   type: 'Open source',
   group: 'open-source',
   icon: PackageIcon,
-  href: 'https://anvil-registry.vercel.app/',
-  repoHref: 'https://github.com/anthonyhumphreys/anvil-registry/',
+  href: `${mezairSite}/docs/registry/quickstart`,
+  repoHref: 'https://github.com/anthonyhumphreys/mezair/tree/main/mezair-registry',
   linkLabel: 'Docs',
   status: 'Open source',
   domains: ['Developer tooling', 'Applied AI'],
@@ -198,7 +200,7 @@ export const anvilRegistry: PortfolioItem & { repoHref: string } = {
   note: 'Built from a spec with Codex goal mode, keeping deterministic policy in charge while optional AI review adds context.',
 };
 
-export const anvilFeatures = [
+export const mezairRegistryFeatures = [
   {
     icon: ShieldCheckIcon,
     title: 'Policy before package installs',
@@ -216,8 +218,5 @@ export const anvilFeatures = [
   },
 ];
 
-/** Everything on the range map: university work, builds, and Anvil. Spark is not shipped yet. */
-export const mappedWork: PortfolioItem[] = [...universityWork, ...builds, anvilRegistry];
-
-/** The /projects list, in display order. */
-export const projectList: PortfolioItem[] = [...builds, anvilRegistry, spark];
+/** Everything on the range map: university work, builds, and Mezair Registry. */
+export const mappedWork: PortfolioItem[] = [...universityWork, ...builds, mezairRegistry];

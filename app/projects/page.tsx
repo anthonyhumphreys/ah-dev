@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { ProjectGrid } from '@/components/ProjectList/ProjectList';
 
 export const metadata: Metadata = {
-  title: 'Builds and experiments',
+  title: 'Independent projects',
   description:
-    'Lexio builds and experiments: small, focused software testing AI workflows, developer-facing tools, and useful ideas in the real world, plus the Anvil Registry open-source project.',
+    'Projects by Anthony Humphreys, including Lexio builds and Mezair, an independent open-source project.',
 };
 
 export default function ProjectsPage() {

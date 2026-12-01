@@ -45,9 +45,16 @@ type Action = {
 
 const actions: Action[] = [
   {
-    label: 'Explore builds',
-    description: 'Jump to builds and experiments',
-    href: '/#products',
+    label: 'Lancaster University work',
+    description: 'See university platforms and research projects',
+    href: '/#platforms',
+    icon: BriefcaseBusinessIcon,
+    keywords: ['LU', 'university', 'work'],
+  },
+  {
+    label: 'Independent projects',
+    description: 'See Lexio builds and independent open-source projects',
+    href: '/projects',
     icon: RocketIcon,
     keywords: ['AI', 'projects', 'work'],
   },
@@ -58,7 +65,7 @@ const actions: Action[] = [
     icon: BriefcaseBusinessIcon,
   },
   {
-    label: 'Open source: Anvil Registry',
+    label: 'Open source: Mezair Registry',
     description: 'See open-source work',
     href: '/#open-source',
     icon: ShieldCheckIcon,
@@ -89,7 +96,7 @@ const actions: Action[] = [
     description: 'Go to contact options',
     href: '/contact',
     icon: MailIcon,
-    keywords: ['socials', 'GitHub', 'Discord'],
+    keywords: ['socials', 'LinkedIn', 'GitHub', 'Discord'],
   },
 ];
 

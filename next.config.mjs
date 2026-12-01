@@ -14,6 +14,20 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react'],
   },
+  async redirects() {
+    return [
+      {
+        source: '/blog/posts/building-anvil',
+        destination: '/blog/posts/building-mezair',
+        permanent: true,
+      },
+      {
+        source: '/blog/posts/building-anvil-registry-with-codex',
+        destination: '/blog/posts/building-mezair-registry-with-codex',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 const withMDX = createMDX({

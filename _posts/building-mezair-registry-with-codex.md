@@ -1,13 +1,13 @@
 ---
-title: 'Building Anvil Registry With Codex'
+title: 'Building Mezair Registry With Codex'
 summary: 'A note on turning a dependency-safety spec into an open-source npm registry gateway using Codex goals, plan mode, and a lot of verification.'
 order: 40
 ---
 
-# Building Anvil Registry With Codex
+# Building Mezair Registry With Codex
 
-[Anvil Registry](https://github.com/anthonyhumphreys/anvil-registry/) started as a fairly simple
-irritation: `npm install` is an enormous amount of trust squeezed into one command.
+[Mezair Registry](https://github.com/anthonyhumphreys/mezair/tree/main/mezair-registry) started as a
+fairly simple irritation: `npm install` is an enormous amount of trust squeezed into one command.
 
 That is not a new observation. The JavaScript ecosystem has spent years collecting examples of why
 dependency installs deserve more scrutiny: lifecycle scripts, package confusion, typo-squatting,
@@ -16,7 +16,7 @@ have been assembled in a room with no windows and a lot of confidence.
 
 The useful question was smaller: what would I actually want in front of install traffic?
 
-The answer became Anvil: an open-source npm registry gateway and Node devcontainer harness for
+The answer became Mezair Registry: an open-source npm registry gateway and Node devcontainer harness for
 safer dependency installs. The gateway sits between package managers and upstream registries,
 proxies metadata and tarballs, caches artefacts, applies deterministic policy, queues analysis, and
 gives reviewers a place to understand decisions. The Node Base image gives unknown repositories a
@@ -111,7 +111,7 @@ The current public version includes the main project shape:
 - Docker Compose local infrastructure
 - SST deployment scaffolding
 - a Node 22 devcontainer base image with safe and observed install modes
-- public docs at [anvil-registry.vercel.app](https://anvil-registry.vercel.app/)
+- [public documentation](https://mezair.dev/docs/registry/quickstart)
 
 It is not the final form. Good. Final forms are suspicious this early.
 
@@ -138,7 +138,7 @@ That is the pattern I trust more now:
 - review the output with human judgement, because syntax is not strategy and confidence is not
   correctness
 
-Anvil Registry exists because dependency installs are too important to leave entirely to vibes.
+Mezair Registry exists because dependency installs are too important to leave entirely to vibes.
 
 Codex helped build it because the work was specified, constrained, checked, and reviewed. That is
 the version of AI-assisted development I can get behind: not magic, not replacement, just a very
