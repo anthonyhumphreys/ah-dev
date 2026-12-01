@@ -108,8 +108,9 @@ export default function Contact() {
             Pick a channel
           </h2>
           <p className="mt-3 text-base leading-7 text-muted-foreground">
-            I reply fastest when there is a concrete question, repo, sketch, or constraint attached.
-            Mystery messages are technically legal, which is not the same as kind.
+            Please use Lancaster University&apos;s official contact or support channels for
+            university-related work. Use the links below for independent projects and other
+            professional enquiries.
           </p>
         </div>
 
