@@ -15,15 +15,23 @@ const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 const siteUrl = 'https://anthonyhumphreys.dev';
+const title = 'Anthony Humphreys | Software Developer';
+const description =
+  'Explore Anthony Humphreys’s independent AI tools, businesses and YouTube channel, alongside his work in Lancaster University’s Innovation team.';
+const socialImage = {
+  url: '/brand/social.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Anthony Humphreys. Independent work and Lancaster University.',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Anthony Humphreys | AI, Mobile and Research Software',
+    default: title,
     template: '%s | Anthony Humphreys',
   },
-  description:
-    'Anthony Humphreys is a senior developer building applied AI tools, mobile platforms, AWS-backed services, and research software.',
+  description,
   applicationName: 'Anthony Humphreys Portfolio',
   authors: [{ name: 'Anthony Humphreys', url: siteUrl }],
   creator: 'Anthony Humphreys',
@@ -50,15 +58,15 @@ export const metadata: Metadata = {
     type: 'website',
     url: siteUrl,
     siteName: 'Anthony Humphreys',
-    title: 'Anthony Humphreys | AI, Mobile and Research Software',
-    description:
-      'Senior developer building AI tools, mobile platforms, research software, and AWS-backed services.',
+    title,
+    description,
+    images: [socialImage],
   },
   twitter: {
-    card: 'summary',
-    title: 'Anthony Humphreys | AI, Mobile and Research Software',
-    description:
-      'Senior developer building AI tools, mobile platforms, research software, and AWS-backed services.',
+    card: 'summary_large_image',
+    title,
+    description,
+    images: [socialImage],
   },
   robots: {
     index: true,

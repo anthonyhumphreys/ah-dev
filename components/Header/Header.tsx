@@ -11,18 +11,22 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import { youtubeUrl } from '@/lib/brand';
 import { cn } from '@/lib/utils';
-import { CommandIcon, MenuIcon } from 'lucide-react';
+import { CommandIcon, MenuIcon, ArrowUpRightIcon } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
+import brandIcon from '@/app/icon.png';
 import { usePathname } from 'next/navigation';
 
 const navItems = [
+  { label: 'Independent work', href: '/projects' },
   { label: 'Lancaster University', href: '/#platforms' },
-  { label: 'Independent Projects', href: '/projects' },
-  { label: 'Technical Leadership', href: '/technical-leadership' },
+  { label: 'Leadership', href: '/technical-leadership' },
   { label: 'Writing', href: '/blog' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
+  { label: 'YouTube', href: youtubeUrl, external: true },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -42,8 +46,9 @@ export function HeaderWithProjectsMenu() {
       <div className="mx-auto flex h-16 w-[calc(100%-2rem)] max-w-6xl items-center justify-between gap-4 md:w-[calc(100%-3rem)]">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center text-sm font-extrabold tracking-tight text-foreground underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-extrabold tracking-tight text-foreground underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
+          <Image src={brandIcon} width={32} height={32} alt="" className="rounded-md" />
           Anthony Humphreys
         </Link>
 
@@ -64,6 +69,7 @@ export function HeaderWithProjectsMenu() {
                 key={item.label}
               >
                 {item.label}
+                {item.external && <ArrowUpRightIcon aria-hidden="true" />}
               </Link>
             );
           })}
@@ -111,6 +117,7 @@ export function HeaderWithProjectsMenu() {
                         )}
                       >
                         {item.label}
+                        {item.external && <ArrowUpRightIcon aria-hidden="true" />}
                       </span>
                     </SheetClose>
                   );

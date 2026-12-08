@@ -1,4 +1,4 @@
-import { render, screen } from '@/test-utils';
+import { render, screen, within } from '@/test-utils';
 import { Welcome } from './Welcome';
 
 describe('Welcome component', () => {
@@ -6,10 +6,23 @@ describe('Welcome component', () => {
     render(<Welcome />);
     expect(
       screen.getByRole('heading', {
-        name: /from idea to working software/i,
+        name: 'From idea to working software',
+        level: 1,
       })
     ).toBeInTheDocument();
-    expect(screen.getByText(/ship software they can run and improve/i)).toBeInTheDocument();
+    const independent = screen.getByRole('region', { name: 'Independent work' });
+    const university = screen.getByRole('region', { name: 'Lancaster University work' });
+    const map = screen.getByRole('group', { name: 'Project range map' });
+    expect(within(map).getByRole('link', { name: /^LUCA:.*Lancaster University/ })).toHaveAttribute(
+      'href',
+      '#work-luca'
+    );
+    expect(
+      within(map).getByRole('link', { name: /^Mezair Desktop:.*Independent project/ })
+    ).toHaveAttribute('href', '#work-mezair-desktop');
+    expect(within(independent).queryByRole('heading', { name: 'LUCA' })).toBeNull();
+    expect(within(university).getByRole('heading', { name: 'LUCA' })).toBeInTheDocument();
+    expect(within(university).queryByRole('heading', { name: 'Mezair Desktop' })).toBeNull();
   });
 });
 
@@ -21,6 +34,8 @@ describe('Welcome evidence', () => {
       'products',
       'open-source',
       'experience',
+      'range',
+      'university-range',
       'writing',
       'work-luca',
       'work-mezair-desktop',

@@ -8,6 +8,7 @@ import {
   CommandItem,
   CommandList,
 } from '@/components/ui/command';
+import { youtubeUrl } from '@/lib/brand';
 import { toast } from 'sonner';
 import {
   BriefcaseBusinessIcon,
@@ -16,6 +17,7 @@ import {
   LaptopIcon,
   MailIcon,
   RocketIcon,
+  SquarePlayIcon,
   type LucideIcon,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -83,6 +85,13 @@ const actions: Action[] = [
     href: '/blog',
     icon: FileTextIcon,
     keywords: ['blog', 'posts'],
+  },
+  {
+    label: 'YouTube',
+    description: 'Watch my independent AI and software development videos',
+    href: youtubeUrl,
+    icon: SquarePlayIcon,
+    keywords: ['watch', 'video', 'AI'],
   },
   {
     label: 'Uses',
@@ -154,6 +163,10 @@ export function SiteShortcuts() {
 
   const runAction = (href: string) => {
     setOpen(false);
+    if (href === youtubeUrl) {
+      window.location.assign(youtubeUrl);
+      return;
+    }
     router.push(href);
   };
 

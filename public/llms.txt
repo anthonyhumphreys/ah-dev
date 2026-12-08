@@ -24,6 +24,8 @@ Anthony Humphreys is a senior developer building applied AI tools, mobile platfo
 
 ## Independent Projects
 
+- YouTube: https://www.youtube.com/@anthonyhumphreysdev has Anthony’s independent videos on practical AI and software development.
+
 - Mezair (https://mezair.dev): independent open-source developer tooling led by Mezair Desktop, a workspace for running coding agents in local repositories and reviewing their changes. Mezair also includes Registry for npm dependency policy and Cloud for TypeScript app backends.
 - Lexio, GMprentice, and JobMatch AI: small software experiments and SaaS offerings.
 

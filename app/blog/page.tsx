@@ -6,7 +6,7 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Writing',
   description:
-    'Notes from Anthony Humphreys on software delivery, AI systems, mobile platforms, and research tools.',
+    'Personal writing by Anthony Humphreys on practical AI, software development, and independent projects.',
 };
 
 export default function Home() {
@@ -22,11 +22,8 @@ export default function Home() {
           Writing
         </h1>
         <p className="mt-6 max-w-2xl text-xl leading-8 text-muted-foreground">
-          Notes on software delivery, AI, mobile platforms, research tools, and the occasional
-          decision that looked better in the meeting than in the codebase.
-        </p>
-        <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
-          Mostly decision notes, architecture, applied AI, and delivery.
+          My personal notes on building software, using AI, and the decisions behind my independent
+          projects.
         </p>
       </div>
       {allPostsData.length > 0 ? (

@@ -63,7 +63,7 @@ function edgePath(from: Point, to: Point) {
   return `M${from.x.toFixed(1)} ${from.y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
 }
 
-function buildCss() {
+function buildCss(items: PortfolioItem[]) {
   const domainRules = domains
     .map((domain) => {
       const s = domainSlug(domain);
@@ -76,7 +76,7 @@ function buildCss() {
     })
     .join('');
 
-  const nodeRules = mappedWork
+  const nodeRules = items
     .map((item) => {
       const scope = `.rm:not([data-active])[data-node="${item.slug}"]`;
       const unrelatedHubs = item.domains.map((d) => `:not([data-d~="${domainSlug(d)}"])`).join('');
@@ -112,8 +112,21 @@ ${nodeRules}
 `;
 }
 
-export function RangeMap() {
-  const edges = mappedWork.flatMap((item) =>
+export function RangeMap({ scope }: { scope: 'all' | 'independent' | 'university' }) {
+  const titles = {
+    all: 'Project range map',
+    independent: 'Independent projects',
+    university: 'Lancaster University projects',
+  };
+  const items = mappedWork.filter(
+    (item) => scope === 'all' || (item.group === 'university') === (scope === 'university')
+  );
+  const availableDomains = domains.filter((domain) =>
+    items.some((item) => item.domains.includes(domain))
+  );
+  const titleId = `range-map-${scope}-title`;
+  const descriptionId = `range-map-${scope}-desc`;
+  const edges = items.flatMap((item) =>
     item.domains.map((domain) => ({
       key: `${item.slug}-${domainSlug(domain)}`,
       slug: item.slug,
@@ -122,13 +135,13 @@ export function RangeMap() {
     }))
   );
 
-  const stageDomains: StageDomain[] = domains.map((domain) => ({
+  const stageDomains: StageDomain[] = availableDomains.map((domain) => ({
     name: domain,
     slug: domainSlug(domain),
-    count: mappedWork.filter((item) => item.domains.includes(domain)).length,
+    count: items.filter((item) => item.domains.includes(domain)).length,
   }));
 
-  const stageItems: StageItem[] = mappedWork.map((item) => ({
+  const stageItems: StageItem[] = items.map((item) => ({
     slug: item.slug,
     title: item.title,
     domains: item.domains.map(domainSlug),
@@ -137,18 +150,18 @@ export function RangeMap() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: buildCss() }} />
-      <RangeMapStage domains={stageDomains} items={stageItems} total={mappedWork.length}>
+      <style dangerouslySetInnerHTML={{ __html: buildCss(items) }} />
+      <RangeMapStage domains={stageDomains} items={stageItems} total={items.length}>
         <svg
-          viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
+          viewBox={scope === 'independent' ? '156 144 324 248' : `0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
           className="block h-auto w-full"
           role="group"
-          aria-labelledby="range-map-title"
-          aria-describedby="range-map-desc"
+          aria-labelledby={titleId}
+          aria-describedby={descriptionId}
         >
-          <title id="range-map-title">Range map</title>
-          <desc id="range-map-desc">
-            {`${mappedWork.length} pieces of work connected to ${domains.length} domains: ${domains.join(', ')}. Each project links to its write-up further down this page.`}
+          <title id={titleId}>{titles[scope]}</title>
+          <desc id={descriptionId}>
+            {`${items.length} projects across ${availableDomains.join(', ')}. Each project links to its write-up on this page.`}
           </desc>
 
           <g aria-hidden="true">
@@ -166,7 +179,7 @@ export function RangeMap() {
           </g>
 
           <g aria-hidden="true">
-            {domains.map((domain) => {
+            {availableDomains.map((domain) => {
               const hub = hubLayout[domain];
               return (
                 <g key={domain} className="rm-hub" data-d={domainSlug(domain)}>
@@ -185,7 +198,7 @@ export function RangeMap() {
           </g>
 
           <g>
-            {mappedWork.map((item, index) => {
+            {items.map((item, index) => {
               const node = placeNode(item);
               return (
                 <a

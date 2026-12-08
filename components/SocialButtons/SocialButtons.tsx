@@ -1,4 +1,5 @@
 import { buttonVariants } from '@/components/ui/button';
+import { youtubeUrl } from '@/lib/brand';
 import { cn } from '@/lib/utils';
 import {
   BriefcaseBusinessIcon,
@@ -6,6 +7,7 @@ import {
   MessageCircleIcon,
   RadioIcon,
   SendIcon,
+  SquarePlayIcon,
 } from 'lucide-react';
 
 export const SocialProviderLinks = {
@@ -14,6 +16,7 @@ export const SocialProviderLinks = {
   Twitter: 'https://twitter.com/aphumphreys',
   Discord: 'https://discord.gg/PAaPFVKbaF',
   Twitch: 'https://www.twitch.tv/anthonyhumphreys',
+  YouTube: youtubeUrl,
 };
 
 const socialIcons = {
@@ -22,6 +25,7 @@ const socialIcons = {
   GitHub: Code2Icon,
   Discord: MessageCircleIcon,
   Twitch: RadioIcon,
+  YouTube: SquarePlayIcon,
 };
 
 export function SocialButton({ channel }: { channel: keyof typeof SocialProviderLinks }) {

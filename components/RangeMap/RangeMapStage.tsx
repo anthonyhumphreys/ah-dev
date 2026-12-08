@@ -2,7 +2,7 @@
 
 import { cn } from '@/lib/utils';
 import { ArrowRightIcon, ChevronDownIcon } from 'lucide-react';
-import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type FocusEvent, type ReactNode } from 'react';
 
 export type StageDomain = { name: string; slug: string; count: number };
 export type StageItem = {
@@ -44,6 +44,7 @@ export function RangeMapStage({
   const [node, setNode] = useState<string | null>(null);
   const [inView, setInView] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
+  const projectsId = useId();
 
   useEffect(() => {
     const element = stageRef.current;
@@ -138,7 +139,7 @@ export function RangeMapStage({
           <button
             type="button"
             aria-expanded={showAll}
-            aria-controls="range-map-projects"
+            aria-controls={projectsId}
             onClick={() => setShowAll(!showAll)}
             className="flex min-h-11 w-full items-center justify-between gap-2 rounded-sm text-sm font-bold text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring/60"
           >
@@ -146,7 +147,7 @@ export function RangeMapStage({
             <ChevronDownIcon aria-hidden="true" className={cn('size-4', showAll && 'rotate-180')} />
           </button>
         )}
-        <ul id="range-map-projects" hidden={!listExpanded} aria-label="Work on the range map">
+        <ul id={projectsId} hidden={!listExpanded} aria-label="Work on the range map">
           {visibleItems.map((item) => (
             <li key={item.slug} className="border-b last:border-b-0">
               <a
