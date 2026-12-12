@@ -13,6 +13,10 @@ describe('Welcome component', () => {
     const independent = screen.getByRole('region', { name: 'Independent work' });
     const university = screen.getByRole('region', { name: 'Lancaster University work' });
     const map = screen.getByRole('group', { name: 'Project range map' });
+    expect(screen.queryByText(/projects by domain/i)).not.toBeInTheDocument();
+    expect(screen.getAllByRole('group', { name: 'Filter the range map by domain' })).toHaveLength(
+      1
+    );
     expect(within(map).getByRole('link', { name: /^LUCA:.*Lancaster University/ })).toHaveAttribute(
       'href',
       '#work-luca'

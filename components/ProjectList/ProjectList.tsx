@@ -1,19 +1,7 @@
-import {
-  builds,
-  isExternal,
-  mezairCompanions,
-  mezairDesktop,
-  spark,
-  type PortfolioItem,
-} from '@/lib/portfolio';
+import { isExternal, type PortfolioItem } from '@/lib/portfolio';
 import { ArrowUpRightIcon } from 'lucide-react';
 
-const projectGroups = [
-  { title: 'Mezair', items: [mezairDesktop, ...mezairCompanions] },
-  { title: 'Lexio and other projects', items: [...builds, spark] },
-];
-
-export function ProjectLink({ item }: { item: PortfolioItem }) {
+function ProjectLink({ item }: { item: PortfolioItem }) {
   if (!item.href) {
     return (
       <span className="text-sm text-muted-foreground md:justify-self-end">{item.linkLabel}</span>
@@ -62,19 +50,5 @@ export function ProjectList({
         </li>
       ))}
     </ul>
-  );
-}
-
-export function ProjectGrid() {
-  return (
-    <main id="main-content" className="site-width py-10 md:py-16">
-      <h1 className="page-title">Independent projects</h1>
-      {projectGroups.map(({ title, items }) => (
-        <section key={title} className="mt-12 md:mt-16">
-          <h2 className="mb-5 text-3xl font-bold tracking-tight">{title}</h2>
-          <ProjectList items={items} detailed />
-        </section>
-      ))}
-    </main>
   );
 }
