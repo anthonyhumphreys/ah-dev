@@ -131,6 +131,11 @@
     text-underline-offset: 0.18em;
   }
 
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+
   ::selection {
     background: color-mix(in oklab, var(--accent), transparent 68%);
   }
@@ -166,5 +171,24 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
     }
+  }
+}
+
+@layer components {
+  .site-width {
+    @apply mx-auto w-[calc(100%-2rem)] max-w-6xl md:w-[calc(100%-3rem)];
+  }
+
+  .page-title {
+    @apply text-balance text-[clamp(2.125rem,8vw,4rem)] leading-[1.08] font-bold tracking-tight;
+    overflow-wrap: anywhere;
+  }
+
+  .section-title {
+    @apply text-balance text-3xl leading-tight font-bold tracking-tight md:text-4xl;
+  }
+
+  .site-link {
+    @apply inline-flex w-fit items-center gap-2 font-semibold text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-current;
   }
 }

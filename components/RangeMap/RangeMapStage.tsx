@@ -135,18 +135,21 @@ export function RangeMapStage({
       </div>
 
       <div className="border-t @min-[27rem]:hidden">
-        {!pressed && (
-          <button
-            type="button"
-            aria-expanded={showAll}
-            aria-controls={projectsId}
-            onClick={() => setShowAll(!showAll)}
-            className="flex min-h-11 w-full items-center justify-between gap-2 rounded-sm text-sm font-bold text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring/60"
-          >
-            {showAll ? 'Hide project list' : `Show all ${total} projects`}
+        <button
+          type="button"
+          aria-expanded={pressed ? undefined : showAll}
+          aria-controls={projectsId}
+          onClick={() => {
+            setShowAll(pressed !== null || !showAll);
+            setPressed(null);
+          }}
+          className="flex min-h-11 w-full items-center justify-between gap-2 rounded-sm text-sm font-bold text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring/60"
+        >
+          {!pressed && showAll ? 'Hide project list' : `Show all ${total} projects`}
+          {!pressed && (
             <ChevronDownIcon aria-hidden="true" className={cn('size-4', showAll && 'rotate-180')} />
-          </button>
-        )}
+          )}
+        </button>
         <ul id={projectsId} hidden={!listExpanded} aria-label="Work on the range map">
           {visibleItems.map((item) => (
             <li key={item.slug} className="border-b last:border-b-0">

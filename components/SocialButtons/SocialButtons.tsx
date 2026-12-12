@@ -1,6 +1,4 @@
-import { buttonVariants } from '@/components/ui/button';
 import { youtubeUrl } from '@/lib/brand';
-import { cn } from '@/lib/utils';
 import {
   BriefcaseBusinessIcon,
   Code2Icon,
@@ -33,12 +31,12 @@ export function SocialButton({ channel }: { channel: keyof typeof SocialProvider
 
   return (
     <a
-      className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'w-full sm:w-auto')}
+      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary hover:underline"
       href={SocialProviderLinks[channel]}
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Icon data-icon="inline-start" aria-hidden="true" />
+      <Icon className="size-4" aria-hidden="true" />
       {channel}
       <span className="sr-only"> (opens in new tab)</span>
     </a>
@@ -47,7 +45,7 @@ export function SocialButton({ channel }: { channel: keyof typeof SocialProvider
 
 export function SocialButtons() {
   return (
-    <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:justify-center">
+    <div className="flex flex-wrap gap-x-5">
       {Object.keys(SocialProviderLinks).map((channel) => (
         <SocialButton key={channel} channel={channel as keyof typeof SocialProviderLinks} />
       ))}

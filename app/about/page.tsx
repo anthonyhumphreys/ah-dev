@@ -14,12 +14,10 @@ export default function About() {
   return (
     <main
       id="main-content"
-      className="mx-auto min-h-[calc(100vh-4rem)] w-[calc(100%-2rem)] max-w-4xl py-14 md:w-[calc(100%-3rem)] md:py-20"
+      className="mx-auto min-h-[calc(100vh-4rem)] w-[calc(100%-2rem)] max-w-4xl py-10 md:w-[calc(100%-3rem)] md:py-16"
     >
       <header className="border-b pb-10">
-        <h1 className="text-balance text-5xl font-black leading-none tracking-tight md:text-7xl">
-          Anthony Humphreys
-        </h1>
+        <h1 className="page-title">Anthony Humphreys</h1>
         <p className="mt-6 max-w-3xl text-xl leading-8 text-muted-foreground">
           I&apos;m a senior developer in Lancaster University&apos;s Innovation team. Outside the
           university, I build Mezair and run Lexio.

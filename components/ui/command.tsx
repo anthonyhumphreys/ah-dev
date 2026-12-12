@@ -51,7 +51,7 @@ function CommandDialog({
         className={cn('top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0', className)}
         showCloseButton={showCloseButton}
       >
-        <Command>{children}</Command>
+        <Command label={description}>{children}</Command>
       </DialogContent>
     </Dialog>
   );

@@ -93,7 +93,7 @@ export default async function Post({ params }: Props) {
     <>
       <div className="reading-progress" aria-hidden="true" />
       <article
-        className="mx-auto min-h-[calc(100vh-4rem)] w-[calc(100%-2rem)] max-w-4xl py-14 md:w-[calc(100%-3rem)] md:py-20"
+        className="mx-auto min-h-[calc(100vh-4rem)] w-[calc(100%-2rem)] max-w-4xl py-10 md:w-[calc(100%-3rem)] md:py-16"
         id="main-content"
       >
         <Link
@@ -104,9 +104,7 @@ export default async function Post({ params }: Props) {
           All writing
         </Link>
         <header className="mt-8 border-b pb-10">
-          <h1 className="max-w-4xl text-balance text-5xl font-black leading-none tracking-tight md:text-7xl">
-            {postData.title}
-          </h1>
+          <h1 className="max-w-4xl page-title">{postData.title}</h1>
           <p className="mt-6 max-w-2xl text-pretty text-xl leading-8 text-muted-foreground">
             {postData.summary}
           </p>

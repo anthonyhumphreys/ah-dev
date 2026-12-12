@@ -1,4 +1,3 @@
-import { Badge } from '@/components/ui/badge';
 import { mezairDesktop } from '@/lib/portfolio';
 import type { Metadata } from 'next';
 
@@ -100,27 +99,17 @@ export default function Uses() {
   return (
     <main
       id="main-content"
-      className="mx-auto min-h-[calc(100vh-4rem)] w-[calc(100%-2rem)] max-w-4xl py-14 md:w-[calc(100%-3rem)] md:py-20"
+      className="mx-auto min-h-[calc(100vh-4rem)] w-[calc(100%-2rem)] max-w-4xl py-10 md:w-[calc(100%-3rem)] md:py-16"
     >
       <div className="border-b pb-10">
-        <Badge variant="secondary" className="mb-5">
-          About / Uses
-        </Badge>
-        <h1 className="text-balance text-5xl font-black leading-none tracking-tight md:text-7xl">
-          Uses
-        </h1>
-        <p className="mt-6 max-w-2xl text-xl leading-8 text-muted-foreground">
-          The kit behind the work. Updated when something earns its place.
-        </p>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-          A{' '}
-          <a
-            href="https://uses.tech"
-            className="font-medium text-foreground underline decoration-primary/50 underline-offset-4 hover:decoration-primary"
-          >
-            uses page
+        <h1 className="page-title">Tools I use</h1>
+        <p className="mt-5 max-w-prose text-lg leading-7 text-muted-foreground">
+          My desk setup, the kit I take with me and the software I use day to day. See how other
+          developers work on{' '}
+          <a href="https://uses.tech" className="site-link">
+            uses.tech
           </a>
-          , in the long developer tradition of showing your desk instead of your code.
+          .
         </p>
       </div>
 

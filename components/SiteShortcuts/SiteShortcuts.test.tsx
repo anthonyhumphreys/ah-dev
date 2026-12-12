@@ -27,7 +27,7 @@ describe('SiteShortcuts', () => {
     fireEvent.keyDown(window, { key: 'k', metaKey: true });
     expect(screen.getByRole('dialog', { name: 'Command Palette' })).toBeInTheDocument();
 
-    fireEvent.change(screen.getByLabelText('Search portfolio actions'), {
+    fireEvent.change(screen.getByRole('combobox', { name: 'Search portfolio actions' }), {
       target: { value: 'writing' },
     });
     fireEvent.click(screen.getByText('Writing'));
@@ -69,7 +69,7 @@ describe('SiteShortcuts', () => {
     render(<SiteShortcuts />);
 
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
-    fireEvent.change(screen.getByLabelText('Search portfolio actions'), {
+    fireEvent.change(screen.getByRole('combobox', { name: 'Search portfolio actions' }), {
       target: { value: 'zzzz-nothing' },
     });
 

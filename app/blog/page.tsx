@@ -1,6 +1,5 @@
-import CardGradient from '@/components/BlogCard/CardGradient';
-import { Card, CardContent } from '@/components/ui/card';
-import { getSortedPostsData, type PostMeta } from '@/utils/posts';
+import PostLink from '@/components/BlogCard/CardGradient';
+import { getSortedPostsData } from '@/utils/posts';
 import Link from 'next/link';
 
 export const metadata = {
@@ -10,49 +9,29 @@ export const metadata = {
 };
 
 export default function Home() {
-  const allPostsData: PostMeta[] = getSortedPostsData();
+  const posts = getSortedPostsData();
 
   return (
     <main
-      className="mx-auto min-h-[calc(100vh-4rem)] w-[calc(100%-2rem)] max-w-4xl py-16 md:w-[calc(100%-3rem)] md:py-24"
+      className="mx-auto w-[calc(100%-2rem)] max-w-4xl py-10 md:w-[calc(100%-3rem)] md:py-16"
       id="main-content"
     >
-      <div className="border-b pb-10">
-        <h1 className="text-balance text-6xl font-black leading-none tracking-tight md:text-8xl">
-          Writing
-        </h1>
-        <p className="mt-6 max-w-2xl text-xl leading-8 text-muted-foreground">
-          My personal notes on building software, using AI, and the decisions behind my independent
-          projects.
-        </p>
-      </div>
-      {allPostsData.length > 0 ? (
-        <ol className="mt-6 flex flex-col gap-3">
-          {allPostsData.map(({ id, title, summary, readingTimeMinutes }, index) => (
-            <li key={id}>
-              <CardGradient
-                id={id}
-                title={title}
-                summary={summary}
-                readingTimeMinutes={readingTimeMinutes}
-                ordinal={allPostsData.length - index}
-              />
+      <h1 className="page-title">Writing</h1>
+      {posts.length > 0 ? (
+        <ol className="mt-8 divide-y border-y md:mt-12">
+          {posts.map((post) => (
+            <li key={post.id}>
+              <PostLink {...post} />
             </li>
           ))}
         </ol>
       ) : (
-        <Card className="mt-8">
-          <CardContent className="text-base leading-7">
-            No notes published yet. The markdown is ready; the words are not.{' '}
-            <Link
-              href="/"
-              className="rounded-sm font-semibold text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              Head back to the homepage
-            </Link>{' '}
-            for the work itself.
-          </CardContent>
-        </Card>
+        <p className="mt-8">
+          No posts yet.{' '}
+          <Link href="/" className="site-link">
+            Back to the homepage
+          </Link>
+        </p>
       )}
     </main>
   );

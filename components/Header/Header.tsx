@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/sheet';
 import { youtubeUrl } from '@/lib/brand';
 import { cn } from '@/lib/utils';
-import { CommandIcon, MenuIcon, ArrowUpRightIcon } from 'lucide-react';
+import { SearchIcon, MenuIcon, ArrowUpRightIcon } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import brandIcon from '@/app/icon.png';
@@ -42,17 +42,17 @@ export function HeaderWithProjectsMenu() {
     window.dispatchEvent(new Event('portfolio:open-command-palette'));
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/86 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 w-[calc(100%-2rem)] max-w-6xl items-center justify-between gap-4 md:w-[calc(100%-3rem)]">
+    <header className="sticky top-0 z-40 border-b bg-background">
+      <div className="site-width flex h-16 items-center justify-between gap-2">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-extrabold tracking-tight text-foreground underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-bold whitespace-nowrap tracking-tight text-foreground underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
           <Image src={brandIcon} width={32} height={32} alt="" className="rounded-md" />
           Anthony Humphreys
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1 min-[68rem]:flex" aria-label="Primary navigation">
           {navItems.map((item) => {
             const active = isActive(pathname, item.href);
 
@@ -78,26 +78,30 @@ export function HeaderWithProjectsMenu() {
         <div className="flex items-center gap-2">
           <Button
             type="button"
-            variant="outline"
+            variant="ghost"
             size="icon"
-            aria-label="Open command palette"
-            className="hidden lg:inline-flex"
+            aria-label="Search the site"
+            aria-keyshortcuts="Control+k Meta+k"
+            title="Search the site (Ctrl+K or ⌘K)"
+            className="hidden min-[68rem]:inline-flex"
             onClick={openCommandPalette}
           >
-            <CommandIcon aria-hidden="true" />
+            <SearchIcon aria-hidden="true" />
           </Button>
           <ThemeToggle />
           <Sheet>
             <SheetTrigger
-              render={<Button type="button" variant="outline" size="icon" className="lg:hidden" />}
+              render={
+                <Button type="button" variant="ghost" size="icon" className="min-[68rem]:hidden" />
+              }
             >
               <MenuIcon aria-hidden="true" />
               <span className="sr-only">Open navigation</span>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[min(22rem,85vw)]">
+            <SheetContent side="right" className="w-[min(22rem,85vw)] overflow-y-auto">
               <SheetHeader>
                 <SheetTitle>Navigation</SheetTitle>
-                <SheetDescription>Move around Anthony Humphreys&apos; portfolio.</SheetDescription>
+                <SheetDescription className="sr-only">Anthony Humphreys</SheetDescription>
               </SheetHeader>
               <nav className="flex flex-col gap-2 px-4" aria-label="Mobile navigation">
                 {navItems.map((item) => {
@@ -122,14 +126,15 @@ export function HeaderWithProjectsMenu() {
                     </SheetClose>
                   );
                 })}
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="justify-start"
+                <SheetClose
+                  render={
+                    <Button type="button" variant="ghost" className="h-11 justify-start px-4" />
+                  }
                   onClick={openCommandPalette}
                 >
+                  <SearchIcon aria-hidden="true" />
                   Search the site
-                </Button>
+                </SheetClose>
               </nav>
             </SheetContent>
           </Sheet>

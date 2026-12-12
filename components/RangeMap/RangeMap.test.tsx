@@ -49,6 +49,22 @@ describe('RangeMap', () => {
     expect(disclosure).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('can clear a domain filter and keep the full project list open', async () => {
+    const user = userEvent.setup();
+    render(<RangeMap scope="all" />);
+    const research = screen.getByRole('button', { name: /^Research/ });
+
+    await user.click(research);
+    const list = screen.getByRole('list', { name: /work on the range map/i });
+    expect(list.querySelectorAll('li')).toHaveLength(4);
+
+    await user.click(screen.getByRole('button', { name: 'Show all 10 projects' }));
+    expect(research).toHaveAttribute('aria-pressed', 'false');
+    expect(list.querySelectorAll('li')).toHaveLength(10);
+    await user.click(screen.getByRole('button', { name: 'Hide project list' }));
+    expect(list).not.toBeVisible();
+  });
+
   it('links project nodes to their evidence on the page', () => {
     render(<RangeMap scope="university" />);
     expect(screen.getByRole('link', { name: /^LUCA: Careers AI assistant/ })).toHaveAttribute(

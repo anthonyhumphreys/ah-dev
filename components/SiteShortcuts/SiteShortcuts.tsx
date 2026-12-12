@@ -47,62 +47,63 @@ type Action = {
 const actions: Action[] = [
   {
     label: 'Lancaster University work',
-    description: 'See university platforms and research projects',
+    description: 'Student services and research software',
     href: '/#platforms',
     icon: BriefcaseBusinessIcon,
     keywords: ['LU', 'university', 'work'],
   },
   {
     label: 'Independent projects',
-    description: 'See Lexio builds and independent open-source projects',
+    description: 'Mezair, Lexio and my other apps',
     href: '/projects',
     icon: RocketIcon,
     keywords: ['AI', 'projects', 'work'],
   },
   {
-    label: 'See experience',
-    description: 'See capabilities and recent work',
+    label: 'How I work',
+    description: 'Prototyping and release planning',
+    keywords: ['experience'],
     href: '/#experience',
     icon: BriefcaseBusinessIcon,
   },
   {
     label: 'Mezair Desktop',
-    description: 'Explore the coding agent workspace and other Mezair projects',
+    description: 'Run coding agents in a local repository',
     href: '/#open-source',
     icon: LaptopIcon,
     keywords: ['open source', 'Registry', 'Cloud'],
   },
   {
     label: 'Technical leadership',
-    description: 'Read architecture and delivery principles',
+    description: 'Architecture choices and release checks',
     href: '/technical-leadership',
     icon: CloudIcon,
     keywords: ['architecture', 'AWS', 'cloud'],
   },
   {
     label: 'Writing',
-    description: 'Read notes and markdown posts',
+    description: 'Posts about AI and building software',
     href: '/blog',
     icon: FileTextIcon,
     keywords: ['blog', 'posts'],
   },
   {
     label: 'YouTube',
-    description: 'Watch my independent AI and software development videos',
+    description: 'Project walkthroughs and AI experiments',
     href: youtubeUrl,
     icon: SquarePlayIcon,
     keywords: ['watch', 'video', 'AI'],
   },
   {
-    label: 'Uses',
-    description: 'See the hardware and software behind the work',
+    label: 'Tools I use',
+    description: 'My hardware and software',
     href: '/about/uses',
     icon: LaptopIcon,
-    keywords: ['hardware', 'software', 'setup'],
+    keywords: ['hardware', 'software', 'setup', 'uses'],
   },
   {
     label: 'Contact',
-    description: 'Go to contact options',
+    description: 'LinkedIn, GitHub and other ways to reach me',
     href: '/contact',
     icon: MailIcon,
     keywords: ['socials', 'LinkedIn', 'GitHub', 'Discord'],
@@ -172,7 +173,7 @@ export function SiteShortcuts() {
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen} description="Search portfolio actions">
-      <CommandInput placeholder="Search actions…" aria-label="Search portfolio actions" />
+      <CommandInput placeholder="Search the site…" aria-label="Search portfolio actions" />
       <CommandList>
         <CommandEmpty>No match. Try ‘writing’, ‘AI’ or ‘contact’.</CommandEmpty>
         <CommandGroup heading="Portfolio">
