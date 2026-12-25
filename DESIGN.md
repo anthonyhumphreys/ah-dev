@@ -1,9 +1,28 @@
 # Personal site design
 
-The site gives visitors two clear paths at the top of the home page. Independent work covers Mezair, Lexio, AI tools, personal writing, and YouTube. Lancaster University work covers projects delivered in Anthony's Innovation team role. Each area has its own project list. The overview map is the only place to filter projects by domain.
+The homepage is a poster you can play with. Three full-width bands read “Mezair, goblins & npm install”. Every featured project then gets its own colour, a joke and one small toy that shows the problem behind the work. The approved mockup is in `docs/mockups/homepage.html`.
 
-The homepage opens with “From idea to working software.” It pairs links to the two work areas with an overview map that identifies each project's context. On the homepage and independent projects page, Mezair Desktop leads with its screenshot and quickstart. Mezair Registry and Mezair Cloud sit underneath as links to their documentation. The university section uses a separate background and project summaries that credit the work's university context.
+## Homepage
 
-Use Geist for type and Geist Mono for code and short domain labels. Reserve the fixed graphite and amber pairing for the share card and AH monogram.
+The order is Mezair, GMprentice, Mezair Registry, iLancaster, IceHunter, AuroraWatch UK, everything else, writing, contact. University work and independent work stay clearly labelled.
 
-Channel graphics use the AH monogram, a photo or episode-specific screenshot, and large type. The finished files and rendering source live in the profile repository's `brand` directory.
+- **Poster.** `Poster.tsx` picks a width on Anybody’s `wdth` axis so each word spans its band. The active band grows and stretches its word.
+- **Goblin.** Roll a d20 for an unhelpful player.
+- **Gate.** Packages drop onto a policy gate. Four pass and four are held.
+- **Ducks.** Clear six ducks and check in before the lecture ends.
+- **Radar.** A confidence slider trades false alarms against missed icebergs.
+- **Aurora.** Poking the sun raises the activity and the alert level.
+
+Label made-up data as made up. Nothing autoplays sound, and nothing moves for visitors who prefer reduced motion. Toys work by keyboard and touch, and the copy makes sense without them.
+
+`Home.module.css` owns the homepage palette, which is the same in light and dark themes. Keep Mezair orange, goblin green, npm red, iLancaster lilac, sea navy, night violet and cardboard tied to their sections.
+
+## Other pages
+
+They share the ink header, paper or ink backgrounds, and Anybody at weight 900 for titles. Links are ink on paper and goblin green on ink. The theme switch and search sit in the footer.
+
+## Type
+
+Anybody for display, Geist for reading, Geist Mono for code. Mezair.dev uses Bricolage Grotesque; keep the two sites related but distinct.
+
+Channel graphics use the AH monogram, a photo or episode-specific screenshot, and large type. The finished files and rendering source live in the profile repository’s `brand` directory.
