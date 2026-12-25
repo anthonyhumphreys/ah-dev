@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
+@import './shadcn.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -69,16 +69,16 @@
   --muted-foreground: #5b5366;
   --accent: #ff8d2f;
   --accent-foreground: #0d0b12;
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(57.7% 0.245 27.325);
   --destructive-foreground: var(--card);
   --border: #e2d5c3;
   --input: var(--border);
   --ring: #0d0b12;
   --chart-1: var(--primary);
   --chart-2: var(--accent);
-  --chart-3: oklch(0.56 0.08 180);
-  --chart-4: oklch(0.52 0.06 250);
-  --chart-5: oklch(0.42 0.045 215);
+  --chart-3: oklch(56% 0.08 180);
+  --chart-4: oklch(52% 0.06 250);
+  --chart-5: oklch(42% 0.045 215);
   --sidebar: var(--background);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -100,13 +100,13 @@
   --muted-foreground: #b9b2c6;
   --accent: #ff8d2f;
   --accent-foreground: #0d0b12;
-  --destructive: oklch(0.704 0.191 22.216);
+  --destructive: oklch(70.4% 0.191 22.216);
   --destructive-foreground: var(--background);
   --border: #38323f;
   --ring: #b4f02c;
-  --chart-3: oklch(0.65 0.08 180);
-  --chart-4: oklch(0.66 0.08 250);
-  --chart-5: oklch(0.86 0.02 215);
+  --chart-3: oklch(65% 0.08 180);
+  --chart-4: oklch(66% 0.08 250);
+  --chart-5: oklch(86% 0.02 215);
   --sidebar: var(--card);
 }
 
