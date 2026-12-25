@@ -1,6 +1,6 @@
 .prose {
-  --prose-code-surface: oklch(0.2 0.026 215);
-  --prose-code-text: oklch(0.93 0.012 195);
+  --prose-code-surface: oklch(20% 0.026 215);
+  --prose-code-text: oklch(93% 0.012 195);
 
   max-width: 68ch;
   font-size: 1.125rem;
