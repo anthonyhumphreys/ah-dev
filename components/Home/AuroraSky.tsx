@@ -19,68 +19,82 @@ export const levelFor = (activity: number) =>
 
 type Star = { x: number; y: number; size: number };
 
-/** One column of light, one pixel wide. Stretching a sprite is far cheaper than new gradients. */
-function lightColumn(stops: [number, string][]) {
+const POWER_STEPS = 16;
+
+/**
+ * One column of light: a crisp green hem fading up through magenta, which grows with power.
+ * Stretching a sprite is far cheaper than making a gradient for every ray.
+ */
+function lightColumn(power: number) {
   const sprite = document.createElement('canvas');
   sprite.width = 1;
-  sprite.height = 128;
+  sprite.height = 256;
   const context = sprite.getContext('2d');
   if (context) {
-    const gradient = context.createLinearGradient(0, 0, 0, 128);
-    stops.forEach(([offset, colour]) => gradient.addColorStop(offset, colour));
+    const gradient = context.createLinearGradient(0, 0, 0, 256);
+    gradient.addColorStop(0, 'rgba(150, 30, 190, 0)');
+    gradient.addColorStop(0.3, `rgba(215, 30, 150, ${0.55 * power})`);
+    gradient.addColorStop(0.55, `rgba(110, 150, 140, ${0.2 + 0.25 * power})`);
+    gradient.addColorStop(0.8, 'rgba(60, 235, 120, 0.75)');
+    gradient.addColorStop(0.95, 'rgba(150, 255, 175, 1)');
+    gradient.addColorStop(1, 'rgba(120, 255, 160, 0)');
     context.fillStyle = gradient;
-    context.fillRect(0, 0, 1, 128);
+    context.fillRect(0, 0, 1, 256);
   }
   return sprite;
 }
 
 type Sky = {
   stars: Star[];
-  /** A small canvas for the curtains. Scaling it up blends the columns together. */
-  lights: CanvasRenderingContext2D;
-  green: HTMLCanvasElement;
-  magenta: HTMLCanvasElement;
+  /** Light columns from quiet to full power. */
+  columns: HTMLCanvasElement[];
   /** Page size in CSS pixels, and how far down the lowest curtain hangs, from 0 to 1. */
   width: number;
   height: number;
   horizon: number;
 };
 
-function paintSky(context: CanvasRenderingContext2D, sky: Sky, time: number, activity: number) {
-  const { width, height, lights } = sky;
-  const { width: columns, height: rows } = lights.canvas;
-  const power = Math.min(1, activity / 260);
-  // Narrow screens get fewer, wider folds instead of the same number squeezed together.
-  const span = Math.min(1.2, Math.max(0.4, width / 1200));
+/** Fine rays inside broad ones, measured in pixels so they stay sharp at any screen width. */
+function rayAt(x: number, time: number, curtain: number) {
+  const broad = 0.5 + 0.5 * Math.sin(x / 31 + time * 0.7 + curtain * 2.1);
+  const medium = 0.5 + 0.5 * Math.sin(x / 9.7 - time * 1.1 + Math.sin(x / 53) * 3 + curtain);
+  const fine = 0.5 + 0.5 * Math.sin(x / 3.1 + time * 1.7 + Math.sin(x / 23 + curtain) * 4);
+  return broad * 0.4 + medium * 0.35 + fine * 0.25;
+}
 
-  lights.globalAlpha = 1;
-  lights.globalCompositeOperation = 'source-over';
-  lights.clearRect(0, 0, columns, rows);
-  lights.globalCompositeOperation = 'lighter';
+function paintLights(context: CanvasRenderingContext2D, sky: Sky, time: number, activity: number) {
+  const { width, height, horizon } = sky;
+  const power = Math.min(1, activity / 260);
+  const column = sky.columns[Math.round(power * (POWER_STEPS - 1))];
+  const step = width <= 800 ? 1 : 2;
+  const span = Math.min(1.2, Math.max(0.5, width / 1200));
+  const drop = Math.min(height, 760);
+
+  context.globalCompositeOperation = 'lighter';
   for (let curtain = 0; curtain < 3; curtain += 1) {
-    for (let i = 0; i < columns; i += 1) {
-      const u = (i / columns) * span;
+    for (let x = 0; x < width; x += step) {
+      const u = (x / width) * span;
       const fold =
         Math.sin(u * (5 + curtain * 2) + time * (0.35 + curtain * 0.13) + curtain * 2) +
         0.55 * Math.sin(u * (13 + curtain * 4) - time * 0.6 + curtain);
-      const ray = 0.5 + 0.5 * Math.sin(u * (70 + curtain * 23) + time * 1.3 + fold * 4);
-      const base = rows * (sky.horizon - curtain * 0.09 + fold * 0.06);
-      const length = rows * (0.18 + power * 0.46) * (0.6 + ray * 0.4);
-      const alpha = (0.09 + power * 0.42) * (0.35 + ray * 0.65);
-      lights.globalAlpha = alpha;
-      lights.drawImage(sky.green, i, base - length, 1, length);
-      lights.globalAlpha = alpha * power * 0.8;
-      lights.drawImage(sky.magenta, i, base - length, 1, length);
+      const ray = rayAt(x, time, curtain);
+      const base = height * horizon + drop * (fold * 0.06 - curtain * 0.11);
+      const length = drop * (0.14 + power * 0.36) * (0.45 + ray * 0.75);
+      context.globalAlpha = (0.1 + power * 0.75) * (0.12 + ray * ray * 0.88);
+      context.drawImage(column, x, base - length, step, length);
     }
   }
+  context.globalAlpha = 1;
+  context.globalCompositeOperation = 'source-over';
+}
 
+function paintSky(context: CanvasRenderingContext2D, sky: Sky, time: number, activity: number) {
+  const { width, height } = sky;
   context.fillStyle = '#0a0820';
   context.fillRect(0, 0, width, height);
   context.fillStyle = '#fff8ee';
   sky.stars.forEach(({ x, y, size }) => context.fillRect(x * width, y * height, size, size));
-  context.globalCompositeOperation = 'lighter';
-  context.drawImage(lights.canvas, 0, 0, width, height);
-  context.globalCompositeOperation = 'source-over';
+  paintLights(context, sky, time, activity);
 
   context.fillStyle = '#050410';
   context.beginPath();
@@ -103,8 +117,7 @@ export function AuroraSky({ children }: { children: ReactNode }) {
   useEffect(() => {
     const element = canvas.current;
     const context = element?.getContext('2d');
-    const lights = document.createElement('canvas').getContext('2d');
-    if (!element || !context || !lights) {
+    if (!element || !context) {
       return undefined;
     }
 
@@ -115,18 +128,7 @@ export function AuroraSky({ children }: { children: ReactNode }) {
     }));
     const sky: Sky = {
       stars,
-      lights,
-      green: lightColumn([
-        [0.3, 'rgba(70, 240, 120, 0)'],
-        [0.78, 'rgb(70, 240, 120)'],
-        [0.9, 'rgba(120, 250, 150, 0.7)'],
-        [1, 'rgba(150, 255, 170, 0)'],
-      ]),
-      magenta: lightColumn([
-        [0, 'rgba(190, 40, 150, 0)'],
-        [0.35, 'rgb(215, 30, 150)'],
-        [0.75, 'rgba(200, 40, 140, 0)'],
-      ]),
+      columns: Array.from({ length: POWER_STEPS }, (_, i) => lightColumn(i / (POWER_STEPS - 1))),
       width: 0,
       height: 0,
       horizon: 0.62,
@@ -162,9 +164,10 @@ export function AuroraSky({ children }: { children: ReactNode }) {
       element.width = width * density;
       element.height = height * density;
       context.setTransform(density, 0, 0, density, 0, 0);
-      context.imageSmoothingQuality = 'high';
-      lights.canvas.width = Math.ceil(width / 4);
-      lights.canvas.height = Math.ceil(height / 4);
+      // Match the offscreen buffer to its CSS size so the curtain columns do
+      // not get enlarged from the browser canvas's default 300×150 bitmap.
+      lights.canvas.width = width;
+      lights.canvas.height = height;
       sky.width = width;
       sky.height = height;
       // On phones the copy fills the top, so hang the lights in the gap above the alert.
