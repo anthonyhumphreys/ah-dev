@@ -164,10 +164,6 @@ export function AuroraSky({ children }: { children: ReactNode }) {
       element.width = width * density;
       element.height = height * density;
       context.setTransform(density, 0, 0, density, 0, 0);
-      // Match the offscreen buffer to its CSS size so the curtain columns do
-      // not get enlarged from the browser canvas's default 300×150 bitmap.
-      lights.canvas.width = width;
-      lights.canvas.height = height;
       sky.width = width;
       sky.height = height;
       // On phones the copy fills the top, so hang the lights in the gap above the alert.
