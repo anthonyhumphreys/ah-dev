@@ -1,13 +1,9 @@
 import ProjectsPage from '@/app/projects/page';
-import { Welcome } from '@/components/Welcome/Welcome';
 import { render, screen, within } from '@/test-utils';
 
-describe.each([
-  { name: 'homepage', Page: Welcome },
-  { name: 'independent projects page', Page: ProjectsPage },
-])('Mezair on the $name', ({ Page }) => {
+describe('Mezair on the independent projects page', () => {
   it('features Desktop and groups the supporting tools underneath it', () => {
-    render(<Page />);
+    render(<ProjectsPage />);
     const mezair = within(screen.getByRole('region', { name: 'Mezair projects' }));
     expect(mezair.getByRole('heading', { level: 2 })).toHaveTextContent('Mezair Desktop');
     expect(mezair.getByRole('img', { name: /Mezair Desktop/ })).toBeInTheDocument();

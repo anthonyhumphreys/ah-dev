@@ -18,10 +18,6 @@ export type PortfolioItem = {
   status?: string;
 };
 
-export function domainSlug(domain: Domain) {
-  return domain.toLowerCase().replace(/\s+/g, '-');
-}
-
 export function isExternal(href: string) {
   return /^https?:\/\//.test(href);
 }
@@ -198,5 +194,3 @@ const mezairCloud: PortfolioItem = {
 };
 
 export const mezairCompanions = [mezairRegistry, mezairCloud];
-
-export const mappedWork: PortfolioItem[] = [...universityWork, mezairDesktop, ...builds];

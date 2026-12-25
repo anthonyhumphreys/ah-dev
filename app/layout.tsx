@@ -1,28 +1,30 @@
-import { HeaderWithProjectsMenu } from '@/components/Header/Header';
+import { Footer } from '@/components/Footer/Footer';
+import { Header } from '@/components/Header/Header';
 import { SiteShortcuts } from '@/components/SiteShortcuts/SiteShortcuts';
 import { SocialProviderLinks } from '@/components/SocialButtons/SocialButtons';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/sonner';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Anybody, Geist, Geist_Mono } from 'next/font/google';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import './globals.css';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
+const anybody = Anybody({ subsets: ['latin'], axes: ['wdth'], variable: '--font-display' });
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 const siteUrl = 'https://anthonyhumphreys.dev';
 const title = 'Anthony Humphreys | Software Developer';
 const description =
-  'Explore Anthony Humphreys’s independent AI tools, businesses and YouTube channel, alongside his work in Lancaster University’s Innovation team.';
+  'Mezair, goblins and npm install. Anthony Humphreys is a senior developer at Lancaster University who builds open-source tools and AI projects on his own time.';
 const socialImage = {
-  url: '/brand/social.jpg',
+  url: '/brand/social-poster.jpg',
   width: 1200,
   height: 630,
-  alt: 'Anthony Humphreys. Independent work and Lancaster University.',
+  alt: 'Mezair, goblins & npm install. Anthony Humphreys, anthonyhumphreys.dev',
 };
 
 export const metadata: Metadata = {
@@ -78,10 +80,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   minimumScale: 1,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fdfaf4' },
-    { media: '(prefers-color-scheme: dark)', color: '#061318' },
-  ],
+  themeColor: '#0d0b12',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -110,7 +109,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn('font-sans', geist.variable, geistMono.variable)}
+      className={cn('font-sans', geist.variable, geistMono.variable, anybody.variable)}
     >
       <head>
         <script
@@ -131,8 +130,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           >
             Skip to main content
           </a>
-          <HeaderWithProjectsMenu />
+          <Header />
           {children}
+          <Footer />
           <SiteShortcuts />
           <Toaster />
         </ThemeProvider>

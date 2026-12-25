@@ -47,7 +47,7 @@ type Action = {
 const actions: Action[] = [
   {
     label: 'Lancaster University work',
-    description: 'Student services and research software',
+    description: 'iLancaster, IceHunter, AuroraWatch and more',
     href: '/#platforms',
     icon: BriefcaseBusinessIcon,
     keywords: ['LU', 'university', 'work'],
@@ -60,13 +60,6 @@ const actions: Action[] = [
     keywords: ['AI', 'projects', 'work'],
   },
   {
-    label: 'How I work',
-    description: 'Prototyping and release planning',
-    keywords: ['experience'],
-    href: '/#experience',
-    icon: BriefcaseBusinessIcon,
-  },
-  {
     label: 'Mezair Desktop',
     description: 'Run coding agents in a local repository',
     href: '/#open-source',
@@ -75,10 +68,10 @@ const actions: Action[] = [
   },
   {
     label: 'Technical leadership',
-    description: 'Architecture choices and release checks',
+    description: 'How I work, from prototype to release',
     href: '/technical-leadership',
     icon: CloudIcon,
-    keywords: ['architecture', 'AWS', 'cloud'],
+    keywords: ['architecture', 'AWS', 'cloud', 'experience'],
   },
   {
     label: 'Writing',
