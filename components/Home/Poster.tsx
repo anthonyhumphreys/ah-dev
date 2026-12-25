@@ -12,6 +12,17 @@ const bands = [
   { word: 'npm install', href: '#work-mezair-registry' },
 ];
 
+/** Matches the pinned layout in Home.module.css. */
+const PINNED = '(hover: none) and (min-height: 560px) and (prefers-reduced-motion: no-preference)';
+
+/** Which band is open at a point along the pinned scroll. None before it starts. */
+export function bandAt(progress: number) {
+  if (progress <= 0.02) {
+    return null;
+  }
+  return Math.min(bands.length - 1, Math.floor(progress * bands.length));
+}
+
 /** Picks the font width that makes a word span its band, then stretches whatever is left over. */
 function fitWord(word: HTMLElement, bandHeight: number) {
   const width = window.innerWidth - word.offsetLeft * 2;
@@ -49,7 +60,9 @@ function fitWord(word: HTMLElement, bandHeight: number) {
 
 export function Poster() {
   const title = useRef<HTMLHeadingElement>(null);
-  const [active, setActive] = useState<number | null>(null);
+  const [pointed, setPointed] = useState<number | null>(null);
+  const [scrolled, setScrolled] = useState<number | null>(null);
+  const active = pointed ?? scrolled;
 
   useEffect(() => {
     const heading = title.current;
@@ -64,6 +77,27 @@ export function Poster() {
     });
   }, []);
 
+  // Without hover, scrolling opens each band in turn while the poster stays put.
+  useEffect(() => {
+    const runway = title.current?.closest<HTMLElement>('[data-runway]');
+    const pinned = window.matchMedia(PINNED);
+    if (!runway) {
+      return undefined;
+    }
+    const update = () => {
+      const distance = runway.offsetHeight - (runway.firstElementChild?.clientHeight ?? 0);
+      const progress = -runway.getBoundingClientRect().top / (distance || 1);
+      setScrolled(pinned.matches ? bandAt(progress) : null);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    pinned.addEventListener('change', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      pinned.removeEventListener('change', update);
+    };
+  }, []);
+
   return (
     <h1 ref={title} className={cn(active !== null && styles.busy)}>
       {bands.map(({ word, href }, index) => (
@@ -71,10 +105,12 @@ export function Poster() {
           key={word}
           href={href}
           className={cn(styles.band, active === index && styles.on)}
-          onPointerEnter={(event) => event.pointerType === 'mouse' && setActive(index)}
-          onPointerLeave={() => setActive(null)}
-          onFocus={(event) => event.currentTarget.matches(':focus-visible') && setActive(index)}
-          onBlur={() => setActive(null)}
+          onPointerEnter={(event) => event.pointerType === 'mouse' && setPointed(index)}
+          onPointerDown={() => setPointed(index)}
+          onPointerCancel={() => setPointed(null)}
+          onPointerLeave={() => setPointed(null)}
+          onFocus={(event) => event.currentTarget.matches(':focus-visible') && setPointed(index)}
+          onBlur={() => setPointed(null)}
         >
           <span data-word className={styles.w}>
             {word}

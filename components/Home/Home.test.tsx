@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from '@/test-utils';
 import { levelFor } from './AuroraSky';
 import { linesFor } from './GoblinTable';
 import { Home } from './Home';
+import { bandAt } from './Poster';
 
 const posts = [
   { id: 'building-mezair', title: 'Building Mezair' },
@@ -85,6 +86,34 @@ describe('duck check-in', () => {
     });
     expect(screen.getByText('Lecture’s over. The ducks win.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Again' })).toBeInTheDocument();
+  });
+});
+
+describe('touch', () => {
+  it('opens a band under a finger and lets go when the touch becomes a scroll', () => {
+    render(<Home />);
+    const band = screen.getByRole('link', { name: 'goblins &' });
+    fireEvent.pointerDown(band);
+    expect(band).toHaveClass('on');
+    fireEvent.pointerCancel(band);
+    expect(band).not.toHaveClass('on');
+  });
+
+  it.each([
+    [0, null],
+    [0.1, 0],
+    [0.5, 1],
+    [0.9, 2],
+    [1.4, 2],
+  ])('at scroll progress %s opens band %s', (progress, band) => {
+    expect(bandAt(progress)).toBe(band);
+  });
+
+  it('turns the goblin’s eyes towards a moving finger', () => {
+    render(<Home />);
+    const eyes = document.querySelector<SVGGElement>('#work-gmprentice .eyes')!;
+    fireEvent.touchMove(window, { touches: [{ clientX: 200, clientY: 0 }] });
+    expect(eyes.style.transform).toBe('translate(26px, 0px)');
   });
 });
 

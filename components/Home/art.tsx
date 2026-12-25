@@ -38,28 +38,49 @@ export function Duck() {
   );
 }
 
-/** Watches the pointer wherever it goes on the page. */
+/** Watches the pointer, or the last place a finger touched, as the page moves. */
 export function Goblin({ className, ref }: { className?: string; ref?: Ref<SVGSVGElement> }) {
   const eyes = useRef<SVGGElement>(null);
 
   useEffect(() => {
-    const look = (event: PointerEvent) => {
-      const svg = eyes.current?.ownerSVGElement;
-      if (!svg) {
+    let target: { x: number; y: number } | null = null;
+
+    const look = () => {
+      const pupils = eyes.current;
+      if (!pupils?.ownerSVGElement || !target) {
         return;
       }
-      const box = svg.getBoundingClientRect();
-      const x = event.clientX - box.left - box.width / 2;
-      const y = event.clientY - box.top - box.height * 0.44;
+      const box = pupils.ownerSVGElement.getBoundingClientRect();
+      const x = target.x - box.left - box.width / 2;
+      const y = target.y - box.top - box.height * 0.44;
       const distance = Math.hypot(x, y) || 1;
-      const reach = Math.min(24, distance / 9);
-      eyes.current?.setAttribute(
-        'transform',
-        `translate(${(x / distance) * reach} ${(y / distance) * reach})`
-      );
+      const reach = 26 * Math.min(1, distance / (box.width * 0.35 || 1));
+      pupils.style.transform = `translate(${(x / distance) * reach}px, ${(y / distance) * reach}px)`;
     };
-    window.addEventListener('pointermove', look);
-    return () => window.removeEventListener('pointermove', look);
+    const followPointer = (event: PointerEvent) => {
+      target = { x: event.clientX, y: event.clientY };
+      look();
+    };
+    // Browsers cancel pointer events once a touch becomes a scroll. Touch events keep coming.
+    const followTouch = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (touch) {
+        target = { x: touch.clientX, y: touch.clientY };
+        look();
+      }
+    };
+
+    const passive = { passive: true };
+    window.addEventListener('pointermove', followPointer, passive);
+    window.addEventListener('pointerdown', followPointer, passive);
+    window.addEventListener('touchmove', followTouch, passive);
+    window.addEventListener('scroll', look, passive);
+    return () => {
+      window.removeEventListener('pointermove', followPointer);
+      window.removeEventListener('pointerdown', followPointer);
+      window.removeEventListener('touchmove', followTouch);
+      window.removeEventListener('scroll', look);
+    };
   }, []);
 
   return (

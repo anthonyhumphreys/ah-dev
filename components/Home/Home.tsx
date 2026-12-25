@@ -105,14 +105,17 @@ function ProjectLink({ slug, children }: { slug: string; children: string }) {
 export function Home({ posts = [] }: { posts?: Pick<PostMeta, 'id' | 'title'>[] }) {
   return (
     <main id="main-content" className={styles.home}>
-      <div className={styles.poster}>
-        <Poster />
-        <div className={styles.by}>
-          <p>
-            I’m Anthony Humphreys. By day, I’m a senior developer at Lancaster University, working
-            on iLancaster and pushing the frontier with the Innovation team: AI interview practice,
-            iceberg maps, northern lights. By night, it’s open source. Same itch, more goblins.
-          </p>
+      <div data-runway className={styles.runway}>
+        <div className={styles.poster}>
+          <Poster />
+          <div className={styles.by}>
+            <p>
+              I’m Anthony Humphreys. By day, I’m a senior developer at Lancaster University, working
+              on iLancaster and pushing the frontier with the Innovation team: AI interview
+              practice, iceberg maps, northern lights. By night, it’s open source. Same itch, more
+              goblins.
+            </p>
+          </div>
         </div>
       </div>
 

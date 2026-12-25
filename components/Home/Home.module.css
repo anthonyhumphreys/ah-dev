@@ -43,6 +43,7 @@
 }
 
 .eyes {
+  transition: transform 0.12s ease-out;
   fill: #0d0b12;
 }
 
@@ -807,5 +808,39 @@
 @media (max-width: 800px) {
   .dial p {
     min-height: 3em;
+  }
+}
+
+/* Without hover, the poster stays put while scrolling opens each band. See Poster.tsx. */
+.runway {
+  background: var(--ink);
+}
+
+@media (hover: none) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .runway {
+    height: calc(100svh - 64px + 105svh);
+  }
+
+  .runway > .poster {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* Leave open sky between the copy and the alert on phones. */
+@media (max-width: 800px) {
+  .scene.aurora {
+    min-height: 118svh;
+    gap: 340px;
+  }
+
+  .lookout {
+    right: 4vw;
+    bottom: -28px;
+    width: 25vw;
+  }
+
+  .alert {
+    width: min(430px, calc(100% - 30vw));
   }
 }

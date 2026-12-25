@@ -19,44 +19,69 @@ export const levelFor = (activity: number) =>
 
 type Star = { x: number; y: number; size: number };
 
-function paintSky(
-  context: CanvasRenderingContext2D,
-  stars: Star[],
-  time: number,
-  activity: number
-) {
-  const { width, height } = context.canvas;
-  const power = Math.min(1, activity / 260);
-  context.globalCompositeOperation = 'source-over';
-  context.fillStyle = '#0a0820';
-  context.fillRect(0, 0, width, height);
-  context.fillStyle = '#fff8ee';
-  stars.forEach(({ x, y, size }) => context.fillRect(x * width, y * height, size, size));
+/** One column of light, one pixel wide. Stretching a sprite is far cheaper than new gradients. */
+function lightColumn(stops: [number, string][]) {
+  const sprite = document.createElement('canvas');
+  sprite.width = 1;
+  sprite.height = 128;
+  const context = sprite.getContext('2d');
+  if (context) {
+    const gradient = context.createLinearGradient(0, 0, 0, 128);
+    stops.forEach(([offset, colour]) => gradient.addColorStop(offset, colour));
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, 1, 128);
+  }
+  return sprite;
+}
 
-  // Three curtains of vertical rays, added together like light.
-  context.globalCompositeOperation = 'lighter';
-  const strips = Math.ceil(width / 5);
+type Sky = {
+  stars: Star[];
+  /** A small canvas for the curtains. Scaling it up blends the columns together. */
+  lights: CanvasRenderingContext2D;
+  green: HTMLCanvasElement;
+  magenta: HTMLCanvasElement;
+  /** Page size in CSS pixels, and how far down the lowest curtain hangs, from 0 to 1. */
+  width: number;
+  height: number;
+  horizon: number;
+};
+
+function paintSky(context: CanvasRenderingContext2D, sky: Sky, time: number, activity: number) {
+  const { width, height, lights } = sky;
+  const { width: columns, height: rows } = lights.canvas;
+  const power = Math.min(1, activity / 260);
+  // Narrow screens get fewer, wider folds instead of the same number squeezed together.
+  const span = Math.min(1.2, Math.max(0.4, width / 1200));
+
+  lights.globalAlpha = 1;
+  lights.globalCompositeOperation = 'source-over';
+  lights.clearRect(0, 0, columns, rows);
+  lights.globalCompositeOperation = 'lighter';
   for (let curtain = 0; curtain < 3; curtain += 1) {
-    for (let i = 0; i < strips; i += 1) {
-      const u = i / strips;
+    for (let i = 0; i < columns; i += 1) {
+      const u = (i / columns) * span;
       const fold =
         Math.sin(u * (5 + curtain * 2) + time * (0.35 + curtain * 0.13) + curtain * 2) +
         0.55 * Math.sin(u * (13 + curtain * 4) - time * 0.6 + curtain);
       const ray = 0.5 + 0.5 * Math.sin(u * (70 + curtain * 23) + time * 1.3 + fold * 4);
-      const base = height * (0.62 - curtain * 0.1) + fold * height * 0.075;
-      const length = height * (0.16 + power * 0.48) * (0.55 + ray * 0.45);
-      const alpha = (0.05 + power * 0.34) * (0.35 + ray * 0.65);
-      const light = context.createLinearGradient(0, base - length, 0, base + 16);
-      light.addColorStop(0, 'rgba(190, 40, 150, 0)');
-      light.addColorStop(0.35, `rgba(200, 40, 140, ${alpha * power * 0.8})`);
-      light.addColorStop(0.78, `rgba(70, 240, 120, ${alpha})`);
-      light.addColorStop(1, 'rgba(150, 255, 170, 0)');
-      context.fillStyle = light;
-      context.fillRect(i * 5, base - length, 5, length + 16);
+      const base = rows * (sky.horizon - curtain * 0.09 + fold * 0.06);
+      const length = rows * (0.18 + power * 0.46) * (0.6 + ray * 0.4);
+      const alpha = (0.09 + power * 0.42) * (0.35 + ray * 0.65);
+      lights.globalAlpha = alpha;
+      lights.drawImage(sky.green, i, base - length, 1, length);
+      lights.globalAlpha = alpha * power * 0.8;
+      lights.drawImage(sky.magenta, i, base - length, 1, length);
     }
   }
 
+  context.fillStyle = '#0a0820';
+  context.fillRect(0, 0, width, height);
+  context.fillStyle = '#fff8ee';
+  sky.stars.forEach(({ x, y, size }) => context.fillRect(x * width, y * height, size, size));
+  context.globalCompositeOperation = 'lighter';
+  context.drawImage(lights.canvas, 0, 0, width, height);
   context.globalCompositeOperation = 'source-over';
+
   context.fillStyle = '#050410';
   context.beginPath();
   context.moveTo(0, height);
@@ -70,6 +95,7 @@ function paintSky(
 
 export function AuroraSky({ children }: { children: ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const alert = useRef<HTMLDivElement>(null);
   const poke = useRef<() => void>(() => {});
   const [reading, setReading] = useState(QUIET);
   const level = levelFor(reading);
@@ -77,7 +103,8 @@ export function AuroraSky({ children }: { children: ReactNode }) {
   useEffect(() => {
     const element = canvas.current;
     const context = element?.getContext('2d');
-    if (!element || !context) {
+    const lights = document.createElement('canvas').getContext('2d');
+    if (!element || !context || !lights) {
       return undefined;
     }
 
@@ -86,6 +113,24 @@ export function AuroraSky({ children }: { children: ReactNode }) {
       y: Math.random() * 0.8,
       size: Math.random() * 1.6 + 0.5,
     }));
+    const sky: Sky = {
+      stars,
+      lights,
+      green: lightColumn([
+        [0.3, 'rgba(70, 240, 120, 0)'],
+        [0.78, 'rgb(70, 240, 120)'],
+        [0.9, 'rgba(120, 250, 150, 0.7)'],
+        [1, 'rgba(150, 255, 170, 0)'],
+      ]),
+      magenta: lightColumn([
+        [0, 'rgba(190, 40, 150, 0)'],
+        [0.35, 'rgb(215, 30, 150)'],
+        [0.75, 'rgba(200, 40, 140, 0)'],
+      ]),
+      width: 0,
+      height: 0,
+      horizon: 0.62,
+    };
     const still = prefersReducedMotion();
     let activity = QUIET;
     let target = QUIET;
@@ -94,7 +139,7 @@ export function AuroraSky({ children }: { children: ReactNode }) {
     let frame = 0;
 
     const draw = () => {
-      paintSky(context, stars, time, activity);
+      paintSky(context, sky, time, activity);
       setReading(Math.round(activity));
     };
     // Activity chases the target, while the target drifts back to quiet.
@@ -109,9 +154,22 @@ export function AuroraSky({ children }: { children: ReactNode }) {
     };
 
     const resize = new ResizeObserver(() => {
-      const scale = Math.min(1, 1100 / (element.clientWidth || 1));
-      element.width = element.clientWidth * scale;
-      element.height = element.clientHeight * scale;
+      const { clientWidth: width, clientHeight: height } = element;
+      if (!width || !height) {
+        return;
+      }
+      const density = Math.min(2, window.devicePixelRatio || 1);
+      element.width = width * density;
+      element.height = height * density;
+      context.setTransform(density, 0, 0, density, 0, 0);
+      context.imageSmoothingQuality = 'high';
+      lights.canvas.width = Math.ceil(width / 4);
+      lights.canvas.height = Math.ceil(height / 4);
+      sky.width = width;
+      sky.height = height;
+      // On phones the copy fills the top, so hang the lights in the gap above the alert.
+      const alertTop = (alert.current?.offsetTop ?? height) / height;
+      sky.horizon = width <= 800 ? alertTop - 0.05 : 0.62;
       draw();
     });
     resize.observe(element);
@@ -152,7 +210,7 @@ export function AuroraSky({ children }: { children: ReactNode }) {
           Poke the sun
         </button>
       </div>
-      <div className={styles.alert} style={{ '--lv': level.colour } as CSSProperties}>
+      <div ref={alert} className={styles.alert} style={{ '--lv': level.colour } as CSSProperties}>
         <b role="status">{level.label}</b>
         <span>{reading} nT</span>
         <small>Pretend readings. Please don’t drive to Scotland.</small>
