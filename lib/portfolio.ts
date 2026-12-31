@@ -115,7 +115,7 @@ export const builds: PortfolioItem[] = [
     shortTitle: 'GMprentice',
     type: 'AI tool',
     group: 'build',
-    href: 'https://www.gmprentice.app/',
+    href: 'https://gmprentice.lexio.app/',
     linkLabel: 'Live site',
     status: 'Beta',
     domains: ['Applied AI'],
