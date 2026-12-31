@@ -19,7 +19,7 @@ break things in sandboxes and then pretend the sandbox was always part of the pr
 
 GMs mostly prepare, then perform live.
 
-That is the itch behind [GMprentice](https://www.gmprentice.app/).
+That is the itch behind [GMprentice](https://gmprentice.lexio.app/).
 
 ## Prep is not practice
 
